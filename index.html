@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0e121a">
+<meta property="og:title" content="Schall erleben – Demo">
+<meta property="og:description" content="Demo der Ausstellungs-App: 37 Folien, 10 Fragen, Punkte.">
+<title>Schall erleben – Demo</title>
+<style>
+:root{--u:1px;--oben:0px;--grund:#0e121a;--akzent:#ffb842;--gut:#5cd18f;--falsch:#f26b61}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--grund);color:#fff;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;text-align:left}
+#bild,#schleier{position:fixed;left:0;top:0;width:100%;height:100%}
+#schleier{pointer-events:none;background:linear-gradient(90deg,var(--grund),rgba(14,18,26,.75),rgba(14,18,26,0))}
+#kopf{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:calc(var(--u)*14);padding:calc(var(--u)*34) calc(var(--u)*48) 0;min-height:calc(var(--u)*86);font-size:calc(var(--u)*19)}
+#neu{display:flex;align-items:center;gap:calc(var(--u)*8);height:calc(var(--u)*52);padding:0 calc(var(--u)*20);border-radius:calc(var(--u)*26);background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);font-weight:500}
+#neu svg{width:calc(var(--u)*20);height:calc(var(--u)*20)}
+.fn{font-size:calc(var(--u)*22);font-weight:600;color:var(--akzent);white-space:nowrap}
+.sp{flex:1}
+.pk{display:flex;gap:calc(var(--u)*10)}.pk i{width:calc(var(--u)*13);height:calc(var(--u)*13);border-radius:50%;background:rgba(255,255,255,.2)}.pk i.g{background:var(--gut)}.pk i.f{background:var(--falsch)}
+.pz{font-weight:600;font-variant-numeric:tabular-nums;margin-left:calc(var(--u)*8);white-space:nowrap}
+#fuss{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:calc(var(--u)*22);padding:0 calc(var(--u)*48) calc(var(--u)*34)}
+.kn{width:calc(var(--u)*76);height:calc(var(--u)*76);border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none}
+.kn svg{width:calc(var(--u)*28);height:calc(var(--u)*28)}
+.kn:disabled{background:rgba(255,255,255,.05);color:rgba(255,255,255,.25);cursor:default}
+#bal{flex:1;height:calc(var(--u)*6);border-radius:calc(var(--u)*3);background:rgba(255,255,255,.14);overflow:hidden}
+#bal i{display:block;height:100%;border-radius:calc(var(--u)*3);background:var(--akzent);transition:width .35s ease-out}
+#inhalt{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;padding:0 calc(var(--u)*72) calc(var(--u)*24);pointer-events:none}
+#blatt{pointer-events:auto;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*26);width:100%;max-width:calc(var(--u)*500)}
+#blatt.q{max-width:calc(var(--u)*860)}
+#blatt.q.z{max-width:calc(var(--u)*560)}
+#blatt.vr{animation:vr .35s ease-out}#blatt.vl{animation:vl .35s ease-out}
+@keyframes vr{from{opacity:0;transform:translateX(calc(var(--u)*70))}to{opacity:1;transform:none}}
+@keyframes vl{from{opacity:0;transform:translateX(calc(0px - calc(var(--u)*70)))}to{opacity:1;transform:none}}
+h1{margin:0;font-size:calc(var(--u)*68);line-height:1.1;font-weight:700}
+h1.q{font-size:calc(var(--u)*48);line-height:1.15}
+.t{margin:0;font-size:calc(var(--u)*30);line-height:1.42;color:rgba(255,255,255,.85)}
+.aw{display:flex;flex-direction:column;gap:calc(var(--u)*16);width:100%}
+.a{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*12);width:100%;min-height:calc(var(--u)*84);padding:calc(var(--u)*8) calc(var(--u)*28);border-radius:calc(var(--u)*20);background:rgba(14,18,26,.82);border:calc(var(--u)*1.5) solid rgba(255,255,255,.25);font-size:calc(var(--u)*28);font-weight:600;line-height:1.2}
+.a.gut{border:calc(var(--u)*3) solid var(--gut)}.a.falsch{border:calc(var(--u)*3) solid var(--falsch)}.a.aus{border:calc(var(--u)*3) solid rgba(255,255,255,.12)}
+.a:disabled{cursor:default}
+.a svg{width:calc(var(--u)*30);height:calc(var(--u)*30);flex:none}
+.ur{display:flex;flex-direction:column;gap:calc(var(--u)*6);font-size:calc(var(--u)*25);font-weight:500;line-height:1.25;min-height:calc(var(--u)*100)}
+.ur b{font-weight:700}.ur b.g{color:var(--gut)}.ur b.n{color:var(--akzent)}
+.gross{height:calc(var(--u)*80);padding:0 calc(var(--u)*44);border-radius:calc(var(--u)*40);background:var(--akzent);color:var(--grund);font-size:calc(var(--u)*28);font-weight:700;margin-top:calc(var(--u)*8);text-align:center}
+.hin{margin:0;font-size:calc(var(--u)*17);color:rgba(255,255,255,.5)}
+.erg{display:flex;align-items:baseline;gap:calc(var(--u)*16)}
+.erg b{font-size:calc(var(--u)*150);line-height:1;font-weight:700;color:var(--akzent);font-variant-numeric:tabular-nums}
+.erg span{font-size:calc(var(--u)*36);font-weight:500}
+body.hoch #schleier{display:none}
+body.hoch #kopf{padding:calc(var(--u)*12) calc(var(--u)*16) 0;min-height:calc(var(--u)*56);gap:calc(var(--u)*10);font-size:calc(var(--u)*14)}
+body.hoch #neu{height:calc(var(--u)*38);width:calc(var(--u)*38);padding:0;justify-content:center;border-radius:50%;flex:none}
+body.hoch #neu span{display:none}
+body.hoch #neu svg{width:calc(var(--u)*18);height:calc(var(--u)*18)}
+body.hoch .fn{font-size:calc(var(--u)*15)}
+body.hoch .pk{display:none}
+body.hoch .pz{margin-left:0}
+body.hoch #fuss{padding:0 calc(var(--u)*16) calc(var(--u)*14);gap:calc(var(--u)*14)}
+body.hoch .kn{width:calc(var(--u)*56);height:calc(var(--u)*56)}
+body.hoch .kn svg{width:calc(var(--u)*22);height:calc(var(--u)*22)}
+body.hoch #bal{height:calc(var(--u)*5)}
+body.hoch #inhalt{align-items:flex-start;padding:var(--oben) calc(var(--u)*22) 0}
+body.hoch #blatt,body.hoch #blatt.q{max-width:none;gap:calc(var(--u)*14)}
+body.hoch h1{font-size:calc(var(--u)*36)}
+body.hoch h1.q{font-size:calc(var(--u)*25);line-height:1.2}
+body.hoch .t{font-size:calc(var(--u)*19);line-height:1.4}
+body.hoch .aw{gap:calc(var(--u)*10)}
+body.hoch .a{min-height:calc(var(--u)*54);padding:calc(var(--u)*6) calc(var(--u)*16);border-radius:calc(var(--u)*14);font-size:calc(var(--u)*18)}
+body.hoch .a svg{width:calc(var(--u)*22);height:calc(var(--u)*22)}
+body.hoch .ur{font-size:calc(var(--u)*16.5);gap:calc(var(--u)*3);min-height:calc(var(--u)*66)}
+body.hoch .gross{height:calc(var(--u)*56);padding:0 calc(var(--u)*32);border-radius:calc(var(--u)*28);font-size:calc(var(--u)*20)}
+body.hoch .hin{font-size:calc(var(--u)*13)}
+body.hoch .erg b{font-size:calc(var(--u)*96)}
+body.hoch .erg span{font-size:calc(var(--u)*22)}
+</style>
+</head>
+<body>
+<canvas id="bild"></canvas><div id="schleier"></div>
+<main id="inhalt"><div id="blatt"></div></main>
+<header id="kopf"></header>
+<footer id="fuss"><button class="kn" id="zur" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg></button><div id="bal"><i></i></div><button class="kn" id="wei" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button></footer>
+<script>
+"use strict";
+// Vorschau der iPad-App im Browser. Inhalt aus Quellen/folien.json, Regeln wie in Quellen/Stand.swift.
+const F = [{"titel":"Schall erleben","text":"Zehn Fragen zum Raten, Schauen und Staunen. Sammeln Sie Punkte.","bild":"welle","wert":1.0},{"titel":"Ein Blitz. Drei Sekunden später donnert es. Wie weit ist das Gewitter weg?","antworten":["Etwa 300 Meter","Etwa 1 Kilometer","Etwa 3 Kilometer"],"richtig":1,"warum":"Schall braucht für einen Kilometer rund drei Sekunden.","bild":"echo","wert":1.0},{"titel":"343 Meter pro Sekunde","text":"So schnell ist Schall in der Luft bei 20 Grad.","bild":"ringe","wert":1.8},{"titel":"Was ist Schall?","text":"Schall ist eine Druckwelle. Teilchen schwingen hin und her und geben die Bewegung weiter.","bild":"teilchen","wert":1.0},{"titel":"Im Film explodiert ein Raumschiff mit lautem Knall. Was hört man im Weltall wirklich?","antworten":["Einen lauten Knall","Ein leises Grollen","Gar nichts"],"richtig":2,"warum":"Im Weltall ist fast nichts, was schwingen kann. Darum bleibt es still.","bild":"teilchen","wert":0.15},{"titel":"Stille im Weltall","text":"Astronauten können draussen nicht rufen. Sie sprechen über Funk.","bild":"teilchen","wert":0.15},{"titel":"Das Echo","text":"Trifft Schall auf eine Wand, kommt ein Teil davon zurück.","bild":"echo","wert":1.0},{"titel":"Wo ist Schall am schnellsten?","antworten":["In der Luft","Im Wasser","In Stahl"],"richtig":2,"warum":"In Stahl ist er rund 15-mal so schnell wie in der Luft, im Wasser etwa viermal.","bild":"teilchen","wert":1.8},{"titel":"Unter Wasser","text":"Schall trägt im Wasser weit. Wale hören einander über viele Kilometer.","bild":"ringe","wert":1.0},{"titel":"Der Nachhall","text":"Viele Echos kurz nacheinander hören wir als Nachhall.","bild":"ringe","wert":2.6},{"titel":"Zwei Wellen, oben schnell, unten langsam. Welche klingt tiefer?","antworten":["Die obere","Die untere","Beide gleich"],"richtig":1,"warum":"Langsam klingt tief, schnell klingt hoch.","bild":"zweiwellen","wert":1.0,"zeigen":true},{"titel":"Hoch und tief","text":"Schwingt etwas langsam, hören wir einen tiefen Ton. Schwingt es schnell, wird der Ton hoch.","bild":"welle","wert":3.2},{"titel":"Die Frequenz","text":"Sie sagt, wie oft pro Sekunde etwas schwingt. Gemessen wird in Hertz.","bild":"welle","wert":1.6},{"titel":"Die Resonanz","text":"Wird ein Körper im richtigen Takt angestossen, schwingt er immer stärker.","bild":"welle","wert":0.8},{"titel":"Wer von Ihnen hört die höchsten Töne?","antworten":["Die Kinder","Die Eltern","Die Grosseltern"],"richtig":0,"warum":"Mit dem Alter verschwinden die hohen Töne zuerst.","bild":"ringe","wert":2.2},{"titel":"Unser Gehör","text":"Junge Menschen hören Töne von etwa 20 bis 20 000 Hertz.","bild":"ringe","wert":1.0},{"titel":"Laut und leise","text":"Je stärker die Schwingung, desto lauter der Ton.","bild":"pegel","wert":0.9},{"titel":"Ihre Stimme","text":"Wenn Sie sprechen, schwingen Ihre Stimmlippen etwa 100- bis 200-mal pro Sekunde.","bild":"welle","wert":1.2},{"titel":"Statt einer Geige spielen zehn. Wie viel lauter klingt das?","antworten":["Etwa doppelt so laut","Fünfmal so laut","Zehnmal so laut"],"richtig":0,"warum":"Zehn Geigen sind zehn Dezibel mehr. Das empfinden wir ungefähr als doppelt so laut.","bild":"pegel","wert":0.7},{"titel":"Das Dezibel","text":"Damit misst man, wie laut etwas ist. Ein Gespräch hat etwa 60 Dezibel.","bild":"pegel","wert":0.6},{"titel":"Stereo","text":"Zwei Kanäle, zwei Ohren: So hören wir, woher ein Klang kommt.","bild":"ringe","wert":1.2},{"titel":"Das Mikrofon kommt dem Lautsprecher zu nahe und es pfeift. Warum?","antworten":["Das Mikrofon ist kaputt","Der Ton läuft im Kreis und wird immer lauter","Funkwellen stören den Lautsprecher"],"richtig":1,"warum":"Das Mikrofon hört seinen eigenen Lautsprecher. Das heisst Rückkopplung.","bild":"membran","wert":2.2},{"titel":"Gegen das Pfeifen","text":"Mehr Abstand hilft. Oder jemand dreht leiser.","bild":"membran","wert":1.4},{"titel":"Das Mikrofon","text":"Es verwandelt Schall in ein elektrisches Signal.","bild":"pegel","wert":0.8},{"titel":"Der Lautsprecher","text":"Er geht den umgekehrten Weg: Das Signal bewegt die Membran, die Membran bewegt die Luft.","bild":"membran","wert":1.0},{"titel":"Welcher dieser drei Lautsprecher spielt die tiefsten Töne?","antworten":["Der kleine","Der mittlere","Der grosse"],"richtig":2,"warum":"Tiefe Töne müssen viel Luft bewegen. Das schafft die grosse Membran.","bild":"dreiboxen","wert":1.0,"zeigen":true},{"titel":"Der Subwoofer","text":"Er spielt nur die tiefsten Töne. Man spürt sie auch im Bauch.","bild":"membran","wert":0.5},{"titel":"Das Mischpult","text":"Hier werden viele einzelne Signale zu einem Klangbild.","bild":"pegel","wert":1.0},{"titel":"Digitaler Ton","text":"Eine CD speichert 44 100 Messwerte pro Sekunde und Kanal.","bild":"stufen","wert":1.0},{"titel":"Diesmal vergehen neun Sekunden bis zum Donner. Wie weit ist das Gewitter?","antworten":["Etwa 1 Kilometer","Etwa 3 Kilometer","Etwa 9 Kilometer"],"richtig":1,"warum":"Drei Sekunden sind ein Kilometer, neun Sekunden sind drei.","bild":"echo","wert":0.8},{"titel":"Im Konzert","text":"Musik darf laut sein. Die Ohren brauchen danach eine Pause.","bild":"pegel","wert":1.1},{"titel":"Gehörschutz","text":"Er senkt den Pegel und lässt die Musik übrig.","bild":"pegel","wert":0.35},{"titel":"Was braucht der Schall, damit man ihn hört?","antworten":["Etwas, das schwingen kann","Licht","Wärme"],"richtig":0,"warum":"Luft, Wasser oder Stahl: Hauptsache, es kann schwingen.","bild":"teilchen","wert":1.0},{"titel":"Die Stille","text":"Auch Pausen gehören zur Musik.","bild":"welle","wert":0.25},{"titel":"Schall ist überall","text":"Achten Sie auf dem Heimweg auf drei Geräusche, die Ihnen sonst entgehen.","bild":"ringe","wert":1.0},{"titel":"Ihre Inhalte","text":"Texte, Bilder und Fragen liegen in einer Datei. Sie lassen sich austauschen, ohne die App neu zu programmieren.","bild":"stufen","wert":1.0},{"titel":"Ihr Ergebnis","ende":true,"bild":"welle","wert":1.4}];
+const SPERRE = .35, RUHE = 180;
+const jetzt = () => performance.now() / 1000;
+let nr = 0, gew = {}, vor = true, lw = -1, lb = jetzt();
+const fragen = F.map((f, i) => f.antworten ? i : -1).filter(i => i >= 0);
+const punkte = () => fragen.filter(i => gew[i] === F[i].richtig).length;
+const offen = () => !!F[nr].antworten && gew[nr] === undefined;
+function gehe(z) { const t = jetzt(); if (z < 0 || z >= F.length || t - lw < SPERRE) return; vor = z > nr; nr = z; lw = t; lb = t; zeige(); }
+function starten() { if (nr === 0) { gew = {}; gehe(1); } }
+function weiter() { if (offen()) return; nr === 0 ? starten() : gehe(nr + 1); }
+function zurueck() { gehe(nr - 1); }
+function antworte(i) { const t = jetzt(); if (!offen() || t - lw < SPERRE) return; gew[nr] = i; lb = t; zeige(true); }
+function neu() { gew = {}; vor = false; nr = 0; lw = jetzt(); lb = lw; zeige(); }
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const OK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#5cd18f"/><polyline points="7 12.5 10.5 16 17 8.5" fill="none" stroke="#0e121a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NEIN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f26b61"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#0e121a" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const RUND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>';
+function zeige(still) {
+  const f = F[nr], q = !!f.antworten, w = gew[nr], p = punkte();
+  let h = `<h1 class="${q ? "q" : ""}">${esc(f.titel)}</h1>`;
+  if (f.text) h += `<p class="t">${esc(f.text)}</p>`;
+  if (q) {
+    const gut = w === f.richtig;
+    h += '<div class="aw">' + f.antworten.map((a, i) => {
+      const c = w === undefined ? "" : (i === f.richtig ? " gut" : (i === w ? " falsch" : " aus"));
+      return `<button class="a${c}" data-i="${i}"${w === undefined ? "" : " disabled"}><span>${esc(a)}</span>${w === undefined ? "" : (i === f.richtig ? OK : (i === w ? NEIN : ""))}</button>`;
+    }).join("") + `<div class="ur"><b class="${gut ? "g" : "n"}">${w === undefined ? "&nbsp;" : (gut ? "Richtig, ein Punkt für Sie." : "Nicht ganz.")}</b><span>${w === undefined ? "&nbsp;" : esc(f.warum || "")}</span></div></div>`;
+  }
+  if (nr === 0) h += '<button class="gross" id="start">Starten</button><p class="hin">Vorschau im Browser. Die iPad-App läuft ohne Internet.</p>';
+  if (f.ende) h += `<div class="erg"><b>${p}</b><span>von ${fragen.length} Punkten</span></div><button class="gross" id="nochmal">Nochmals starten</button>`;
+  const b = $("blatt"); b.innerHTML = h; b.className = (q ? "q" : "") + (f.zeigen ? " z" : "") + (still ? "" : (vor ? " vr" : " vl"));
+  $("kopf").innerHTML = (nr > 0 && !f.ende ? `<button id="neu" aria-label="Neu starten">${RUND}<span>Neu starten</span></button>` : "")
+    + (q ? `<span class="fn">Frage ${fragen.indexOf(nr) + 1} von ${fragen.length}</span>` : "") + '<span class="sp"></span><span class="pk">'
+    + fragen.map(i => `<i class="${gew[i] === undefined ? "" : (gew[i] === F[i].richtig ? "g" : "f")}"></i>`).join("") + `</span><span class="pz">${p === 1 ? "1 Punkt" : p + " Punkte"}</span>`;
+  $("zur").disabled = nr === 0; $("wei").disabled = offen() || nr === F.length - 1;
+  $("bal").firstChild.style.width = (100 * (nr + 1) / F.length) + "%";
+  oben();
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.i !== undefined) antworte(+t.dataset.i);
+  else if (t.id === "start") starten();
+  else if (t.id === "nochmal" || t.id === "neu") neu();
+  else if (t.id === "wei") weiter();
+  else if (t.id === "zur") zurueck();
+});
+let px = null, py = 0;
+addEventListener("pointerdown", e => { px = e.clientX; py = e.clientY; lb = jetzt(); });
+addEventListener("pointerup", e => { if (px === null) return; const dx = e.clientX - px, dy = e.clientY - py; px = null;
+  if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) dx < 0 ? weiter() : zurueck(); });
+addEventListener("keydown", e => { lb = jetzt(); if (e.key === "ArrowRight") weiter(); else if (e.key === "ArrowLeft") zurueck(); });
+setInterval(() => { if ((nr > 0 || Object.keys(gew).length) && jetzt() - lb > RUHE) neu(); }, 5000);
+
+// Bewegte Bilder wie in der App (Quellen/App.swift, struct Bild).
+const cv = $("bild"), c = cv.getContext("2d"), GRUND = "#0e121a", GUT = "#5cd18f", FALSCH = "#f26b61";
+const A = a => `rgba(255,184,66,${a})`;
+const kreis = (x, y, r) => { c.beginPath(); c.arc(x, y, Math.max(r, 0), 0, 7); };
+function male(art, wert, W, H, t, xr) {
+  const mx = W * .76, my = H * .48, g = Math.PI / 180;
+  c.lineCap = "butt";
+  switch (art) {
+  case "welle":
+    for (let k = 0; k < 7; k++) { c.beginPath();
+      for (let x = 0; x <= (xr || W) + 6; x += 6) { const y = H * .5 + Math.sin(x / W * Math.PI * 2 * 2.2 * wert + t * (1.6 + k * .12)) * H * .2 * Math.min(1, .35 + wert * .5) * (1 - k * .12); x ? c.lineTo(x, y) : c.moveTo(x, y); }
+      c.strokeStyle = A(.85 - k * .11); c.lineWidth = k ? 2 : 5; c.stroke(); }
+    break;
+  case "ringe":
+    for (let k = 0; k < 9; k++) { const f = (t * .22 * wert + k / 9) % 1; kreis(mx, my, f * W * .42); c.strokeStyle = A((1 - f) * .9); c.lineWidth = 4; c.stroke(); }
+    kreis(mx, my, 16); c.fillStyle = A(1); c.fill(); break;
+  case "echo": { const wand = W * .95; c.fillStyle = "rgba(255,255,255,.5)"; c.fillRect(wand, H * .14, 12, H * .66);
+    for (let k = 0; k < 3; k++) { const f = (t * .28 + k / 3) % 1, hin = f < .5, w = hin ? f * 2 : 2 - f * 2, x = W * .56 + (wand - W * .56) * w;
+      c.beginPath(); c.arc(x + (hin ? -150 : 150), my, 170, (hin ? -38 : 142) * g, (hin ? 38 : 218) * g); c.strokeStyle = hin ? A(1) : GUT; c.lineWidth = 6; c.stroke(); }
+    break; }
+  case "pegel": { const n = 18, b = W * .5 / n;
+    for (let k = 0; k < n; k++) { const w = Math.abs(Math.sin(t * 2.1 + k * .7)) * .6 + Math.abs(Math.sin(t * 3.3 + k * 1.9)) * .4, h = Math.max(10, H * .6 * wert * w);
+      c.fillStyle = h > H * .5 ? FALSCH : A(.9); c.beginPath(); c.roundRect ? c.roundRect(W * .48 + k * b, H * .78 - h, b * .62, h, 6) : c.rect(W * .48 + k * b, H * .78 - h, b * .62, h); c.fill(); }
+    break; }
+  case "teilchen":
+    for (let i = 0; i < 15; i++) for (let j = 0; j < 11; j++) { if (wert < .3 && (i * 7 + j * 5) % 13) continue;
+      kreis(W * .5 + i * W * .034 + (wert < .3 ? 0 : Math.sin(t * 3.4 * wert - i * .75) * 15) + 6.5, H * .14 + j * H * .065 + 6.5, 6.5); c.fillStyle = A(wert < .3 ? .45 : .9); c.fill(); }
+    break;
+  case "membran": { const s = 1 + Math.sin(t * 9 * wert) * .035;
+    [230, 200, 150, 70].forEach((r, k) => { kreis(mx, my, r * (k ? s : 1)); c.fillStyle = ["rgba(255,255,255,.12)", GRUND, A(.35), A(1)][k]; c.fill(); c.strokeStyle = A(.7); c.lineWidth = 3; c.stroke(); });
+    break; }
+  case "zweiwellen":
+    [5, 1.5].forEach((n, k) => { c.beginPath();
+      for (let x = W * .6, e = 1; x <= W * .96; x += 4, e = 0) { const y = H * (k ? .62 : .34) + Math.sin((x / W - .6) / .36 * 2 * Math.PI * n - t * 2.4) * H * .085; e ? c.moveTo(x, y) : c.lineTo(x, y); }
+      c.strokeStyle = k ? A(1) : "rgba(255,255,255,.9)"; c.lineWidth = 8; c.lineCap = "round"; c.stroke(); });
+    break;
+  case "dreiboxen":
+    [[.63, 34], [.725, 62], [.87, 108]].forEach(([x, q]) => [q, q * .86, q * .3].forEach((r, k) => { kreis(W * x, H * .5, r); c.fillStyle = ["rgba(255,255,255,.16)", GRUND, A(1)][k]; c.fill(); c.strokeStyle = A(.8); c.lineWidth = 3; c.stroke(); }));
+    break;
+  default: { const n = 26, b = W * .5 / n;
+    for (let k = 0; k < n; k++) { const h = (Math.sin(k * .5 + t * 1.4) * .5 + .5) * H * .44 + 20; c.fillStyle = A(.35 + .6 * k / n); c.fillRect(W * .48 + k * b, H * .76 - h, b - 3, h); } }
+  }
+}
+// Hochformat: das Bild sitzt als Band unter der Kopfzeile, der Text darunter.
+const FENSTER = { zweiwellen: [.57, .99, .2, .76], dreiboxen: [.585, .975, .35, .65] }, BAND_OBEN = 56;
+const bandH = () => { const f = F[nr]; return f.antworten ? (f.zeigen ? 186 : 130) : 210; };
+let W = 0, H = 0, u = 1, hoch = false, dpr = 1, letztes = 0, fb = 0, fh = 0;
+function oben() { document.documentElement.style.setProperty("--oben", ((BAND_OBEN + bandH() + 12) * u) + "px"); }
+function mass() {
+  const w = innerWidth, h = innerHeight; fb = w; fh = h; hoch = w / h < 1.15; u = hoch ? Math.min(w / 400, h / 700) : Math.min(w / 1180, h / 820);
+  document.documentElement.style.setProperty("--u", u + "px"); document.body.classList.toggle("hoch", hoch);
+  dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); W = w / u; H = h / u; oben();
+}
+function rahmen(ms) {
+  requestAnimationFrame(rahmen); if (ms - letztes < 33) return; letztes = ms; if (innerWidth !== fb || innerHeight !== fh) mass();
+  const t = ms / 1000, f = F[nr]; c.setTransform(dpr * u, 0, 0, dpr * u, 0, 0); c.clearRect(0, 0, W, H);
+  c.globalAlpha = f.antworten && !f.zeigen ? .28 : 1;
+  if (!hoch) male(f.bild, f.wert, W, H, t);
+  else { const bh = bandH(), VW = 1180, VH = 820, [x0, x1, y0, y1] = FENSTER[f.bild] || [.47, 1, .1, .9], sw = (x1 - x0) * VW, sh = (y1 - y0) * VH, s = Math.min(W / sw, bh / sh), mx = (x0 + x1) / 2 * VW;
+    c.save(); c.beginPath(); c.rect(0, BAND_OBEN, W, bh); c.clip(); c.translate(W / 2 - s * mx, BAND_OBEN + bh / 2 - s * (y0 + y1) / 2 * VH); c.scale(s, s);
+    male(f.bild, f.wert, VW, VH, t, mx + W / 2 / s); c.restore(); c.globalAlpha = 1;
+    for (const [a, b] of [[BAND_OBEN + bh - 40, BAND_OBEN + bh], [BAND_OBEN + 18, BAND_OBEN]]) { const v = c.createLinearGradient(0, a, 0, b); v.addColorStop(0, "rgba(14,18,26,0)"); v.addColorStop(1, GRUND); c.fillStyle = v; c.fillRect(0, Math.min(a, b), W, Math.abs(b - a)); } }
+  c.globalAlpha = 1;
+}
+addEventListener("resize", mass); addEventListener("orientationchange", () => setTimeout(mass, 200));
+if (window.visualViewport) visualViewport.addEventListener("resize", mass);
+mass(); zeige(true); requestAnimationFrame(rahmen);
+</script>
+</body>
+</html>
