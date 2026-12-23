@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="robots" content="noindex,nofollow">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#0a0d14">
@@ -152,7 +152,7 @@ function ton() {
     try { ac = new K(); } catch (e) { return false; }
     mix = ac.createGain(); mix.gain.value = .85;
     const k = ac.createDynamicsCompressor(); k.threshold.value = -12; k.ratio.value = 10; k.attack.value = .004; k.release.value = .16;
-    ana = ac.createAnalyser(); ana.fftSize = 1024; aus = ac.createGain(); aus.gain.value = stumm ? 0 : 1;
+    ana = ac.createAnalyser(); ana.fftSize = 1024; aus = ac.createGain(); aus.gain.value = stumm ? 0 : .8;
     hall = ac.createConvolver(); hall.buffer = raumklang(2.1, 2.6); const hg = ac.createGain(); hg.gain.value = .55; hall.connect(hg); hg.connect(mix);
     mix.connect(k); k.connect(ana); ana.connect(aus); aus.connect(ac.destination);
     sanft = ac.createPeriodicWave(new Float32Array(7), new Float32Array([0, 1, .34, .17, .08, .04, .02]));
@@ -239,13 +239,14 @@ function betreten(still) {
   farZ = [1, 3, 5].map(i => parseInt(f.farbe.slice(i, i + 2), 16)); document.documentElement.style.setProperty("--akzent", f.farbe);
   spiel = SPIELE[f.spiel](f); zeige(still); hinweis(); if (spiel.antwort && f.antworten && gew[nr] !== undefined) spiel.antwort(null);
 }
+document.addEventListener("touchend", () => { ton(); }, { passive: true }); // iOS gibt den Ton erst beim Loslassen frei
 document.addEventListener("click", e => {
   ton(); const t = e.target.closest("button"); if (!t) return; lb = jetzt();
   if (t.dataset.i !== undefined) antworte(+t.dataset.i);
   else if (t.id === "start") starten();
   else if (t.id === "nochmal" || t.id === "neu") neu();
   else if (t.id === "hoeren") spiel.spiele();
-  else if (t.id === "ton") { stumm = !stumm; if (ac) aus.gain.setTargetAtTime(stumm ? 0 : 1, ac.currentTime, .03); kopf(); }
+  else if (t.id === "ton") { stumm = !stumm; if (ac) aus.gain.setTargetAtTime(stumm ? 0 : .8, ac.currentTime, .03); kopf(); }
   else if (t.id === "wei") weiter();
   else if (t.id === "zur") zurueck();
 });
