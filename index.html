@@ -5,209 +5,469 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#0e121a">
+<meta name="theme-color" content="#0a0d14">
 <meta property="og:title" content="Schall erleben – Demo">
-<meta property="og:description" content="Demo der Ausstellungs-App: 37 Folien, 10 Fragen, Punkte.">
+<meta property="og:description" content="Hören, raten, ausprobieren: 37 Folien, 10 Fragen, Punkte.">
 <title>Schall erleben – Demo</title>
 <style>
-:root{--u:1px;--oben:0px;--grund:#0e121a;--akzent:#ffb842;--gut:#5cd18f;--falsch:#f26b61}
+:root{--u:1px;--oben:0px;--grund:#0a0d14;--akzent:#ffb842;--gut:#5cd18f;--falsch:#ff7d72}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--grund);color:#fff;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html,body{margin:0;height:100%;background:var(--grund);color:#fff;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;text-align:left}
-#bild,#schleier{position:fixed;left:0;top:0;width:100%;height:100%}
-#schleier{pointer-events:none;background:linear-gradient(90deg,var(--grund),rgba(14,18,26,.75),rgba(14,18,26,0))}
-#kopf{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:calc(var(--u)*14);padding:calc(var(--u)*34) calc(var(--u)*48) 0;min-height:calc(var(--u)*86);font-size:calc(var(--u)*19)}
-#neu{display:flex;align-items:center;gap:calc(var(--u)*8);height:calc(var(--u)*52);padding:0 calc(var(--u)*20);border-radius:calc(var(--u)*26);background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);font-weight:500}
-#neu svg{width:calc(var(--u)*20);height:calc(var(--u)*20)}
-.fn{font-size:calc(var(--u)*22);font-weight:600;color:var(--akzent);white-space:nowrap}
+#bild{position:fixed;left:0;top:0;width:100%;height:100%;touch-action:none}
+#kopf{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:calc(var(--u)*14);padding:calc(var(--u)*28) calc(var(--u)*44) 0;min-height:calc(var(--u)*84);font-size:calc(var(--u)*19);pointer-events:none}
+#kopf button{pointer-events:auto}
+.rk{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*9);height:calc(var(--u)*52);padding:0 calc(var(--u)*20);border-radius:calc(var(--u)*26);background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);font-weight:500;flex:none}
+.rk svg{width:calc(var(--u)*21);height:calc(var(--u)*21)}
+#ton{width:calc(var(--u)*52);padding:0}#ton.aus{color:var(--falsch)}
+.fn{font-size:calc(var(--u)*22);font-weight:700;color:var(--akzent);white-space:nowrap}
 .sp{flex:1}
-.pk{display:flex;gap:calc(var(--u)*10)}.pk i{width:calc(var(--u)*13);height:calc(var(--u)*13);border-radius:50%;background:rgba(255,255,255,.2)}.pk i.g{background:var(--gut)}.pk i.f{background:var(--falsch)}
-.pz{font-weight:600;font-variant-numeric:tabular-nums;margin-left:calc(var(--u)*8);white-space:nowrap}
-#fuss{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:calc(var(--u)*22);padding:0 calc(var(--u)*48) calc(var(--u)*34)}
-.kn{width:calc(var(--u)*76);height:calc(var(--u)*76);border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none}
+.no{position:relative;width:calc(var(--u)*186);height:calc(var(--u)*29);flex:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.2) 0,rgba(255,255,255,.2) 1px,transparent 1px,transparent calc(var(--u)*7))}
+.no i{position:absolute;width:calc(var(--u)*12);height:calc(var(--u)*9.5);border-radius:50%;background:#2c3342;transform:rotate(-18deg);transition:background .3s,box-shadow .3s}
+.no i.g{background:var(--gut);box-shadow:0 0 calc(var(--u)*12) rgba(92,209,143,.8)}.no i.f{background:transparent;border:calc(var(--u)*1.5) solid var(--falsch)}
+.pz{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:calc(var(--u)*84);text-align:right}
+#fuss{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:calc(var(--u)*22);padding:0 calc(var(--u)*44) calc(var(--u)*26)}
+.kn{width:calc(var(--u)*74);height:calc(var(--u)*74);border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none;transition:transform .12s,background .3s}
+.kn:active{transform:scale(.92)}
 .kn svg{width:calc(var(--u)*28);height:calc(var(--u)*28)}
-.kn:disabled{background:rgba(255,255,255,.05);color:rgba(255,255,255,.25);cursor:default}
-#bal{flex:1;height:calc(var(--u)*6);border-radius:calc(var(--u)*3);background:rgba(255,255,255,.14);overflow:hidden}
-#bal i{display:block;height:100%;border-radius:calc(var(--u)*3);background:var(--akzent);transition:width .35s ease-out}
-#inhalt{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;padding:0 calc(var(--u)*72) calc(var(--u)*24);pointer-events:none}
-#blatt{pointer-events:auto;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*26);width:100%;max-width:calc(var(--u)*500)}
-#blatt.q{max-width:calc(var(--u)*860)}
-#blatt.q.z{max-width:calc(var(--u)*560)}
-#blatt.vr{animation:vr .35s ease-out}#blatt.vl{animation:vl .35s ease-out}
-@keyframes vr{from{opacity:0;transform:translateX(calc(var(--u)*70))}to{opacity:1;transform:none}}
-@keyframes vl{from{opacity:0;transform:translateX(calc(0px - calc(var(--u)*70)))}to{opacity:1;transform:none}}
-h1{margin:0;font-size:calc(var(--u)*68);line-height:1.1;font-weight:700}
-h1.q{font-size:calc(var(--u)*48);line-height:1.15}
-.t{margin:0;font-size:calc(var(--u)*30);line-height:1.42;color:rgba(255,255,255,.85)}
-.aw{display:flex;flex-direction:column;gap:calc(var(--u)*16);width:100%}
-.a{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*12);width:100%;min-height:calc(var(--u)*84);padding:calc(var(--u)*8) calc(var(--u)*28);border-radius:calc(var(--u)*20);background:rgba(14,18,26,.82);border:calc(var(--u)*1.5) solid rgba(255,255,255,.25);font-size:calc(var(--u)*28);font-weight:600;line-height:1.2}
-.a.gut{border:calc(var(--u)*3) solid var(--gut)}.a.falsch{border:calc(var(--u)*3) solid var(--falsch)}.a.aus{border:calc(var(--u)*3) solid rgba(255,255,255,.12)}
+.kn.an{background:var(--akzent);color:var(--grund);animation:atem 1.6s ease-in-out infinite}
+.kn:disabled{background:rgba(255,255,255,.05);color:rgba(255,255,255,.22);cursor:default}
+@keyframes atem{50%{box-shadow:0 0 0 calc(var(--u)*10) rgba(255,255,255,.07)}}
+#bal{flex:1;height:calc(var(--u)*40);display:flex;align-items:center;gap:calc(var(--u)*4)}
+#bal i{flex:1;border-radius:calc(var(--u)*3);background:rgba(255,255,255,.15);transition:background .4s}
+#bal i.d{background:var(--akzent)}#bal i.j{background:#fff}
+#inhalt{position:fixed;left:0;top:calc(var(--u)*84);right:0;bottom:calc(var(--u)*102);display:flex;align-items:center;padding:0 calc(var(--u)*60);pointer-events:none}
+#blatt{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*24);width:100%;max-width:calc(var(--u)*480)}
+#blatt button{pointer-events:auto}
+#blatt.q{max-width:calc(var(--u)*560);gap:calc(var(--u)*20)}
+#blatt.s{max-width:calc(var(--u)*700)}
+#blatt.vr>*{animation:vr .5s cubic-bezier(.2,.8,.2,1) backwards}#blatt.vl>*{animation:vl .4s cubic-bezier(.2,.8,.2,1) backwards}
+#blatt>*:nth-child(2){animation-delay:.07s!important}#blatt>*:nth-child(3){animation-delay:.14s!important}#blatt>*:nth-child(4){animation-delay:.2s!important}
+@keyframes vr{from{opacity:0;transform:translateX(calc(var(--u)*60))}to{opacity:1;transform:none}}
+@keyframes vl{from{opacity:0;transform:translateX(calc(0px - calc(var(--u)*60)))}to{opacity:1;transform:none}}
+h1{margin:0;font-size:calc(var(--u)*62);line-height:1.08;font-weight:800;letter-spacing:-.015em}
+h1.q{font-size:calc(var(--u)*41);line-height:1.16}
+h1.s{font-size:calc(var(--u)*116);line-height:.98;letter-spacing:-.035em;background:linear-gradient(100deg,#fff 30%,var(--akzent) 78%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:calc(var(--u)*6)}
+.t{margin:0;font-size:calc(var(--u)*29);line-height:1.42;color:rgba(255,255,255,.86)}
+.aw{display:flex;flex-direction:column;gap:calc(var(--u)*13);width:100%}
+.a{position:relative;display:flex;align-items:center;gap:calc(var(--u)*16);width:100%;min-height:calc(var(--u)*74);padding:calc(var(--u)*8) calc(var(--u)*22) calc(var(--u)*8) calc(var(--u)*14);border-radius:calc(var(--u)*20);background:rgba(255,255,255,.065);border:calc(var(--u)*2) solid rgba(255,255,255,.16);font-size:calc(var(--u)*26);font-weight:600;line-height:1.18;transition:transform .12s,opacity .4s,background .3s}
+.a:active{transform:scale(.98);background:rgba(255,255,255,.16)}
+.a em{flex:none;width:calc(var(--u)*46);height:calc(var(--u)*46);border-radius:calc(var(--u)*13);background:rgba(255,255,255,.1);color:var(--akzent);font-style:normal;font-weight:800;font-size:calc(var(--u)*22);display:flex;align-items:center;justify-content:center}
+.a span{flex:1}
+.a.gut{border-color:var(--gut);background:rgba(92,209,143,.2);animation:puls .6s ease-out}.a.gut em{background:var(--gut);color:var(--grund)}
+.a.falsch{border-color:var(--falsch);background:rgba(255,125,114,.13);animation:wackel .35s}.a.falsch em{background:var(--falsch);color:var(--grund)}
+.a.aus{opacity:.4}
 .a:disabled{cursor:default}
+@keyframes puls{40%{transform:scale(1.03)}}
+@keyframes wackel{25%{transform:translateX(calc(var(--u)*7))}75%{transform:translateX(calc(0px - calc(var(--u)*7)))}}
 .a svg{width:calc(var(--u)*30);height:calc(var(--u)*30);flex:none}
-.ur{display:flex;flex-direction:column;gap:calc(var(--u)*6);font-size:calc(var(--u)*25);font-weight:500;line-height:1.25;min-height:calc(var(--u)*100)}
-.ur b{font-weight:700}.ur b.g{color:var(--gut)}.ur b.n{color:var(--akzent)}
-.gross{height:calc(var(--u)*80);padding:0 calc(var(--u)*44);border-radius:calc(var(--u)*40);background:var(--akzent);color:var(--grund);font-size:calc(var(--u)*28);font-weight:700;margin-top:calc(var(--u)*8);text-align:center}
-.hin{margin:0;font-size:calc(var(--u)*17);color:rgba(255,255,255,.5)}
+.ur{display:flex;flex-direction:column;gap:calc(var(--u)*4);font-size:calc(var(--u)*24);font-weight:500;line-height:1.28}
+.ur.zu{visibility:hidden}.ur:not(.zu){animation:auf .45s ease-out}
+@keyframes auf{from{opacity:0;transform:translateY(calc(var(--u)*12))}}
+.ur b{font-weight:800}.ur b.g{color:var(--gut)}.ur b.n{color:var(--akzent)}
+.gross{height:calc(var(--u)*82);padding:0 calc(var(--u)*48);border-radius:calc(var(--u)*41);background:var(--akzent);color:var(--grund);font-size:calc(var(--u)*29);font-weight:800;text-align:center;box-shadow:0 0 calc(var(--u)*44) rgba(255,184,66,.35);transition:transform .12s}
+.gross:active{transform:scale(.96)}
+.zwei{height:calc(var(--u)*82);padding:0 calc(var(--u)*34);border-radius:calc(var(--u)*41);background:rgba(255,255,255,.12);font-size:calc(var(--u)*25);font-weight:700}
+.rei{display:flex;flex-wrap:wrap;gap:calc(var(--u)*14)}
+.hin{margin:0;font-size:calc(var(--u)*17);line-height:1.4;color:rgba(255,255,255,.55)}
 .erg{display:flex;align-items:baseline;gap:calc(var(--u)*16)}
-.erg b{font-size:calc(var(--u)*150);line-height:1;font-weight:700;color:var(--akzent);font-variant-numeric:tabular-nums}
-.erg span{font-size:calc(var(--u)*36);font-weight:500}
-body.hoch #schleier{display:none}
-body.hoch #kopf{padding:calc(var(--u)*12) calc(var(--u)*16) 0;min-height:calc(var(--u)*56);gap:calc(var(--u)*10);font-size:calc(var(--u)*14)}
-body.hoch #neu{height:calc(var(--u)*38);width:calc(var(--u)*38);padding:0;justify-content:center;border-radius:50%;flex:none}
-body.hoch #neu span{display:none}
-body.hoch #neu svg{width:calc(var(--u)*18);height:calc(var(--u)*18)}
-body.hoch .fn{font-size:calc(var(--u)*15)}
-body.hoch .pk{display:none}
-body.hoch .pz{margin-left:0}
-body.hoch #fuss{padding:0 calc(var(--u)*16) calc(var(--u)*14);gap:calc(var(--u)*14)}
+.erg b{font-size:calc(var(--u)*170);line-height:.9;font-weight:800;letter-spacing:-.04em;color:var(--akzent);font-variant-numeric:tabular-nums}
+.erg span{font-size:calc(var(--u)*34);font-weight:600}
+#tipp{position:fixed;transform:translate(-50%,-50%);display:flex;align-items:center;gap:calc(var(--u)*9);padding:calc(var(--u)*9) calc(var(--u)*20);border-radius:calc(var(--u)*30);background:rgba(20,25,37,.82);border:calc(var(--u)*1.5) solid rgba(255,255,255,.16);font-size:calc(var(--u)*18);font-weight:600;color:rgba(255,255,255,.92);white-space:nowrap;pointer-events:none;transition:opacity .5s}
+#tipp svg{width:calc(var(--u)*21);height:calc(var(--u)*21);color:var(--akzent);animation:finger 1.5s ease-in-out infinite}
+#tipp.ruhig{opacity:.55}#tipp.ruhig svg{animation:none}#tipp:empty{display:none}
+@keyframes finger{50%{transform:translateY(calc(0px - calc(var(--u)*4)))}}
+body.hoch #kopf{padding:calc(var(--u)*10) calc(var(--u)*13) 0;min-height:calc(var(--u)*54);gap:calc(var(--u)*7);font-size:calc(var(--u)*15)}
+body.hoch .rk{height:calc(var(--u)*38);width:calc(var(--u)*38);padding:0;border-radius:50%}
+body.hoch .rk span{display:none}
+body.hoch .rk svg{width:calc(var(--u)*19);height:calc(var(--u)*19)}
+body.hoch #ton{width:calc(var(--u)*38)}
+body.hoch .fn{font-size:calc(var(--u)*14.5);flex:none}
+body.hoch .no{width:calc(var(--u)*78);height:calc(var(--u)*17);background:repeating-linear-gradient(to bottom,rgba(255,255,255,.2) 0,rgba(255,255,255,.2) 1px,transparent 1px,transparent calc(var(--u)*4))}
+body.hoch .no i{width:calc(var(--u)*6.4);height:calc(var(--u)*5.4)}
+body.hoch .pz{min-width:0;font-size:calc(var(--u)*14);flex:none}
+body.hoch #fuss{padding:0 calc(var(--u)*14) calc(var(--u)*12);gap:calc(var(--u)*12)}
 body.hoch .kn{width:calc(var(--u)*56);height:calc(var(--u)*56)}
 body.hoch .kn svg{width:calc(var(--u)*22);height:calc(var(--u)*22)}
-body.hoch #bal{height:calc(var(--u)*5)}
-body.hoch #inhalt{align-items:flex-start;padding:var(--oben) calc(var(--u)*22) 0}
-body.hoch #blatt,body.hoch #blatt.q{max-width:none;gap:calc(var(--u)*14)}
-body.hoch h1{font-size:calc(var(--u)*36)}
-body.hoch h1.q{font-size:calc(var(--u)*25);line-height:1.2}
-body.hoch .t{font-size:calc(var(--u)*19);line-height:1.4}
-body.hoch .aw{gap:calc(var(--u)*10)}
-body.hoch .a{min-height:calc(var(--u)*54);padding:calc(var(--u)*6) calc(var(--u)*16);border-radius:calc(var(--u)*14);font-size:calc(var(--u)*18)}
+body.hoch #bal{height:calc(var(--u)*28);gap:calc(var(--u)*2)}
+body.hoch #inhalt{top:0;bottom:0;align-items:flex-start;padding:var(--oben) calc(var(--u)*20) 0}
+body.hoch #blatt,body.hoch #blatt.q,body.hoch #blatt.s{max-width:none;gap:calc(var(--u)*11)}
+body.hoch h1{font-size:calc(var(--u)*34)}
+body.hoch h1.q{font-size:calc(var(--u)*22.5);line-height:1.2}
+body.hoch h1.s{font-size:calc(var(--u)*62);padding-bottom:calc(var(--u)*3)}
+body.hoch .t{font-size:calc(var(--u)*18);line-height:1.38}
+body.hoch .aw{gap:calc(var(--u)*8)}
+body.hoch .a{min-height:calc(var(--u)*50);padding:calc(var(--u)*5) calc(var(--u)*12) calc(var(--u)*5) calc(var(--u)*8);border-radius:calc(var(--u)*14);font-size:calc(var(--u)*17);gap:calc(var(--u)*10)}
+body.hoch .a em{width:calc(var(--u)*34);height:calc(var(--u)*34);border-radius:calc(var(--u)*10);font-size:calc(var(--u)*16)}
 body.hoch .a svg{width:calc(var(--u)*22);height:calc(var(--u)*22)}
-body.hoch .ur{font-size:calc(var(--u)*16.5);gap:calc(var(--u)*3);min-height:calc(var(--u)*66)}
+body.hoch .ur{font-size:calc(var(--u)*15.5);gap:calc(var(--u)*2)}
 body.hoch .gross{height:calc(var(--u)*56);padding:0 calc(var(--u)*32);border-radius:calc(var(--u)*28);font-size:calc(var(--u)*20)}
-body.hoch .hin{font-size:calc(var(--u)*13)}
-body.hoch .erg b{font-size:calc(var(--u)*96)}
-body.hoch .erg span{font-size:calc(var(--u)*22)}
+body.hoch .zwei{height:calc(var(--u)*56);padding:0 calc(var(--u)*20);border-radius:calc(var(--u)*28);font-size:calc(var(--u)*17)}
+body.hoch .hin{font-size:calc(var(--u)*12.5)}
+body.hoch .erg b{font-size:calc(var(--u)*92)}
+body.hoch .erg span{font-size:calc(var(--u)*21)}
+body.hoch #tipp{font-size:calc(var(--u)*13);padding:calc(var(--u)*6) calc(var(--u)*13);gap:calc(var(--u)*6)}
+body.hoch #tipp svg{width:calc(var(--u)*16);height:calc(var(--u)*16)}
 </style>
 </head>
 <body>
-<canvas id="bild"></canvas><div id="schleier"></div>
+<canvas id="bild"></canvas>
 <main id="inhalt"><div id="blatt"></div></main>
+<div id="tipp"></div>
 <header id="kopf"></header>
-<footer id="fuss"><button class="kn" id="zur" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg></button><div id="bal"><i></i></div><button class="kn" id="wei" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button></footer>
+<footer id="fuss"><button class="kn" id="zur" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg></button><div id="bal"></div><button class="kn" id="wei" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button></footer>
 <script>
 "use strict";
 // Vorschau der iPad-App im Browser. Inhalt aus Quellen/folien.json, Regeln wie in Quellen/Stand.swift.
-const F = [{"titel":"Schall erleben","text":"Zehn Fragen zum Raten, Schauen und Staunen. Sammeln Sie Punkte.","bild":"welle","wert":1.0},{"titel":"Ein Blitz. Drei Sekunden später donnert es. Wie weit ist das Gewitter weg?","antworten":["Etwa 300 Meter","Etwa 1 Kilometer","Etwa 3 Kilometer"],"richtig":1,"warum":"Schall braucht für einen Kilometer rund drei Sekunden.","bild":"echo","wert":1.0},{"titel":"343 Meter pro Sekunde","text":"So schnell ist Schall in der Luft bei 20 Grad.","bild":"ringe","wert":1.8},{"titel":"Was ist Schall?","text":"Schall ist eine Druckwelle. Teilchen schwingen hin und her und geben die Bewegung weiter.","bild":"teilchen","wert":1.0},{"titel":"Im Film explodiert ein Raumschiff mit lautem Knall. Was hört man im Weltall wirklich?","antworten":["Einen lauten Knall","Ein leises Grollen","Gar nichts"],"richtig":2,"warum":"Im Weltall ist fast nichts, was schwingen kann. Darum bleibt es still.","bild":"teilchen","wert":0.15},{"titel":"Stille im Weltall","text":"Astronauten können draussen nicht rufen. Sie sprechen über Funk.","bild":"teilchen","wert":0.15},{"titel":"Das Echo","text":"Trifft Schall auf eine Wand, kommt ein Teil davon zurück.","bild":"echo","wert":1.0},{"titel":"Wo ist Schall am schnellsten?","antworten":["In der Luft","Im Wasser","In Stahl"],"richtig":2,"warum":"In Stahl ist er rund 15-mal so schnell wie in der Luft, im Wasser etwa viermal.","bild":"teilchen","wert":1.8},{"titel":"Unter Wasser","text":"Schall trägt im Wasser weit. Wale hören einander über viele Kilometer.","bild":"ringe","wert":1.0},{"titel":"Der Nachhall","text":"Viele Echos kurz nacheinander hören wir als Nachhall.","bild":"ringe","wert":2.6},{"titel":"Zwei Wellen, oben schnell, unten langsam. Welche klingt tiefer?","antworten":["Die obere","Die untere","Beide gleich"],"richtig":1,"warum":"Langsam klingt tief, schnell klingt hoch.","bild":"zweiwellen","wert":1.0,"zeigen":true},{"titel":"Hoch und tief","text":"Schwingt etwas langsam, hören wir einen tiefen Ton. Schwingt es schnell, wird der Ton hoch.","bild":"welle","wert":3.2},{"titel":"Die Frequenz","text":"Sie sagt, wie oft pro Sekunde etwas schwingt. Gemessen wird in Hertz.","bild":"welle","wert":1.6},{"titel":"Die Resonanz","text":"Wird ein Körper im richtigen Takt angestossen, schwingt er immer stärker.","bild":"welle","wert":0.8},{"titel":"Wer von Ihnen hört die höchsten Töne?","antworten":["Die Kinder","Die Eltern","Die Grosseltern"],"richtig":0,"warum":"Mit dem Alter verschwinden die hohen Töne zuerst.","bild":"ringe","wert":2.2},{"titel":"Unser Gehör","text":"Junge Menschen hören Töne von etwa 20 bis 20 000 Hertz.","bild":"ringe","wert":1.0},{"titel":"Laut und leise","text":"Je stärker die Schwingung, desto lauter der Ton.","bild":"pegel","wert":0.9},{"titel":"Ihre Stimme","text":"Wenn Sie sprechen, schwingen Ihre Stimmlippen etwa 100- bis 200-mal pro Sekunde.","bild":"welle","wert":1.2},{"titel":"Statt einer Geige spielen zehn. Wie viel lauter klingt das?","antworten":["Etwa doppelt so laut","Fünfmal so laut","Zehnmal so laut"],"richtig":0,"warum":"Zehn Geigen sind zehn Dezibel mehr. Das empfinden wir ungefähr als doppelt so laut.","bild":"pegel","wert":0.7},{"titel":"Das Dezibel","text":"Damit misst man, wie laut etwas ist. Ein Gespräch hat etwa 60 Dezibel.","bild":"pegel","wert":0.6},{"titel":"Stereo","text":"Zwei Kanäle, zwei Ohren: So hören wir, woher ein Klang kommt.","bild":"ringe","wert":1.2},{"titel":"Das Mikrofon kommt dem Lautsprecher zu nahe und es pfeift. Warum?","antworten":["Das Mikrofon ist kaputt","Der Ton läuft im Kreis und wird immer lauter","Funkwellen stören den Lautsprecher"],"richtig":1,"warum":"Das Mikrofon hört seinen eigenen Lautsprecher. Das heisst Rückkopplung.","bild":"membran","wert":2.2},{"titel":"Gegen das Pfeifen","text":"Mehr Abstand hilft. Oder jemand dreht leiser.","bild":"membran","wert":1.4},{"titel":"Das Mikrofon","text":"Es verwandelt Schall in ein elektrisches Signal.","bild":"pegel","wert":0.8},{"titel":"Der Lautsprecher","text":"Er geht den umgekehrten Weg: Das Signal bewegt die Membran, die Membran bewegt die Luft.","bild":"membran","wert":1.0},{"titel":"Welcher dieser drei Lautsprecher spielt die tiefsten Töne?","antworten":["Der kleine","Der mittlere","Der grosse"],"richtig":2,"warum":"Tiefe Töne müssen viel Luft bewegen. Das schafft die grosse Membran.","bild":"dreiboxen","wert":1.0,"zeigen":true},{"titel":"Der Subwoofer","text":"Er spielt nur die tiefsten Töne. Man spürt sie auch im Bauch.","bild":"membran","wert":0.5},{"titel":"Das Mischpult","text":"Hier werden viele einzelne Signale zu einem Klangbild.","bild":"pegel","wert":1.0},{"titel":"Digitaler Ton","text":"Eine CD speichert 44 100 Messwerte pro Sekunde und Kanal.","bild":"stufen","wert":1.0},{"titel":"Diesmal vergehen neun Sekunden bis zum Donner. Wie weit ist das Gewitter?","antworten":["Etwa 1 Kilometer","Etwa 3 Kilometer","Etwa 9 Kilometer"],"richtig":1,"warum":"Drei Sekunden sind ein Kilometer, neun Sekunden sind drei.","bild":"echo","wert":0.8},{"titel":"Im Konzert","text":"Musik darf laut sein. Die Ohren brauchen danach eine Pause.","bild":"pegel","wert":1.1},{"titel":"Gehörschutz","text":"Er senkt den Pegel und lässt die Musik übrig.","bild":"pegel","wert":0.35},{"titel":"Was braucht der Schall, damit man ihn hört?","antworten":["Etwas, das schwingen kann","Licht","Wärme"],"richtig":0,"warum":"Luft, Wasser oder Stahl: Hauptsache, es kann schwingen.","bild":"teilchen","wert":1.0},{"titel":"Die Stille","text":"Auch Pausen gehören zur Musik.","bild":"welle","wert":0.25},{"titel":"Schall ist überall","text":"Achten Sie auf dem Heimweg auf drei Geräusche, die Ihnen sonst entgehen.","bild":"ringe","wert":1.0},{"titel":"Ihre Inhalte","text":"Texte, Bilder und Fragen liegen in einer Datei. Sie lassen sich austauschen, ohne die App neu zu programmieren.","bild":"stufen","wert":1.0},{"titel":"Ihr Ergebnis","ende":true,"bild":"welle","wert":1.4}];
+const F = [{"titel":"Schall erleben","text":"Zehn Fragen zum Raten, Schauen und Staunen. Sammeln Sie Punkte.","bild":"welle","wert":1.0,"farbe":"#ffb842","spiel":"welle","hinweis":"Streichen Sie über die Welle","textWeb":"Hören, raten, ausprobieren. Jede richtige Antwort bringt einen Punkt und einen Ton. Am Schluss hören Sie Ihre Melodie."},{"titel":"Ein Blitz. Drei Sekunden später donnert es. Wie weit ist das Gewitter weg?","antworten":["Etwa 300 Meter","Etwa 1 Kilometer","Etwa 3 Kilometer"],"richtig":1,"warum":"Schall braucht für einen Kilometer rund drei Sekunden.","bild":"echo","wert":1.0,"farbe":"#8fa8ff","spiel":"blitz","hinweis":"Tippen Sie und zählen Sie mit","sek":3},{"titel":"343 Meter pro Sekunde","text":"So schnell ist Schall in der Luft bei 20 Grad.","bild":"ringe","wert":1.8,"farbe":"#ffb842","spiel":"ping","hinweis":"Tippen Sie irgendwohin"},{"titel":"Was ist Schall?","text":"Schall ist eine Druckwelle. Teilchen schwingen hin und her und geben die Bewegung weiter.","bild":"teilchen","wert":1.0,"farbe":"#ffb842","spiel":"teilchen","hinweis":"Stossen Sie die Teilchen an"},{"titel":"Im Film explodiert ein Raumschiff mit lautem Knall. Was hört man im Weltall wirklich?","antworten":["Einen lauten Knall","Ein leises Grollen","Gar nichts"],"richtig":2,"warum":"Im Weltall ist fast nichts, was schwingen kann. Darum bleibt es still.","bild":"teilchen","wert":0.15,"farbe":"#a58bff","spiel":"weltall","hinweis":"So klingt es im Film: antippen","danach":"So ist es im Weltall: nochmals antippen"},{"titel":"Stille im Weltall","text":"Astronauten können draussen nicht rufen. Sie sprechen über Funk.","bild":"teilchen","wert":0.15,"farbe":"#a58bff","spiel":"glocke","hinweis":"Ziehen Sie nach unten: Die Luft geht raus"},{"titel":"Das Echo","text":"Trifft Schall auf eine Wand, kommt ein Teil davon zurück.","bild":"echo","wert":1.0,"farbe":"#3fd0e6","spiel":"echo","hinweis":"Verschieben Sie die Wand und lassen Sie los"},{"titel":"Wo ist Schall am schnellsten?","antworten":["In der Luft","Im Wasser","In Stahl"],"richtig":2,"warum":"In Stahl ist er rund 15-mal so schnell wie in der Luft, im Wasser etwa viermal.","bild":"teilchen","wert":1.8,"farbe":"#3fd0e6","spiel":"rennen","hinweis":"Was ist zuerst am Ziel?","danach":"Antippen: nochmals starten"},{"titel":"Unter Wasser","text":"Schall trägt im Wasser weit. Wale hören einander über viele Kilometer.","bild":"ringe","wert":1.0,"farbe":"#4fb4ff","spiel":"wal","hinweis":"Rufen Sie wie ein Wal: halten und ziehen"},{"titel":"Der Nachhall","text":"Viele Echos kurz nacheinander hören wir als Nachhall.","bild":"ringe","wert":2.6,"farbe":"#3fd0e6","spiel":"raum","hinweis":"Klatschen Sie in drei Räumen"},{"titel":"Zwei Wellen, oben schnell, unten langsam. Welche klingt tiefer?","antworten":["Die obere","Die untere","Beide gleich"],"richtig":1,"warum":"Langsam klingt tief, schnell klingt hoch.","bild":"zweiwellen","wert":1.0,"zeigen":true,"farbe":"#ffb842","spiel":"zweiwellen","hinweis":"Tippen Sie beide Wellen an und hören Sie"},{"titel":"Hoch und tief","text":"Schwingt etwas langsam, hören wir einen tiefen Ton. Schwingt es schnell, wird der Ton hoch.","bild":"welle","wert":3.2,"farbe":"#ffb842","spiel":"tonhoehe","hinweis":"Ziehen Sie nach links und rechts"},{"titel":"Die Frequenz","text":"Sie sagt, wie oft pro Sekunde etwas schwingt. Gemessen wird in Hertz.","bild":"welle","wert":1.6,"farbe":"#ffb842","spiel":"tasten","hinweis":"Spielen Sie"},{"titel":"Die Resonanz","text":"Wird ein Körper im richtigen Takt angestossen, schwingt er immer stärker.","bild":"welle","wert":0.8,"farbe":"#ff9b5a","spiel":"glas","hinweis":"Suchen Sie den Ton, bei dem das Glas zittert"},{"titel":"Wer von Ihnen hört die höchsten Töne?","antworten":["Die Kinder","Die Eltern","Die Grosseltern"],"richtig":0,"warum":"Mit dem Alter verschwinden die hohen Töne zuerst.","bild":"ringe","wert":2.2,"farbe":"#ff7ab8","spiel":"gehoer","hinweis":"Halten Sie gedrückt: Wer hört den Ton am längsten?","auto":true},{"titel":"Unser Gehör","text":"Junge Menschen hören Töne von etwa 20 bis 20 000 Hertz.","bild":"ringe","wert":1.0,"farbe":"#ff7ab8","spiel":"gehoer","hinweis":"Ziehen Sie nach oben, bis Sie nichts mehr hören"},{"titel":"Laut und leise","text":"Je stärker die Schwingung, desto lauter der Ton.","bild":"pegel","wert":0.9,"farbe":"#ff7ab8","spiel":"laut","hinweis":"Ziehen Sie nach oben und unten"},{"titel":"Ihre Stimme","text":"Wenn Sie sprechen, schwingen Ihre Stimmlippen etwa 100- bis 200-mal pro Sekunde.","bild":"welle","wert":1.2,"farbe":"#ff7ab8","spiel":"vokale","hinweis":"Tippen Sie einen Vokal an"},{"titel":"Statt einer Geige spielen zehn. Wie viel lauter klingt das?","antworten":["Etwa doppelt so laut","Fünfmal so laut","Zehnmal so laut"],"richtig":0,"warum":"Zehn Geigen sind zehn Dezibel mehr. Das empfinden wir ungefähr als doppelt so laut.","bild":"pegel","wert":0.7,"farbe":"#ffb842","spiel":"geigen","hinweis":"Hören Sie beides"},{"titel":"Das Dezibel","text":"Damit misst man, wie laut etwas ist. Ein Gespräch hat etwa 60 Dezibel.","bild":"pegel","wert":0.6,"farbe":"#ffb842","spiel":"dezibel","hinweis":"Ziehen Sie den Regler"},{"titel":"Stereo","text":"Zwei Kanäle, zwei Ohren: So hören wir, woher ein Klang kommt.","bild":"ringe","wert":1.2,"farbe":"#3fd0e6","spiel":"stereo","hinweis":"Ziehen Sie den Klang um den Kopf"},{"titel":"Das Mikrofon kommt dem Lautsprecher zu nahe und es pfeift. Warum?","antworten":["Das Mikrofon ist kaputt","Der Ton läuft im Kreis und wird immer lauter","Funkwellen stören den Lautsprecher"],"richtig":1,"warum":"Das Mikrofon hört seinen eigenen Lautsprecher. Das heisst Rückkopplung.","bild":"membran","wert":2.2,"farbe":"#ff9b5a","spiel":"pfeifen","hinweis":"Ziehen Sie das Mikrofon zum Lautsprecher"},{"titel":"Gegen das Pfeifen","text":"Mehr Abstand hilft. Oder jemand dreht leiser.","bild":"membran","wert":1.4,"farbe":"#ff9b5a","spiel":"pfeifen","hinweis":"Ziehen Sie das Mikrofon weg","nah":true},{"titel":"Das Mikrofon","text":"Es verwandelt Schall in ein elektrisches Signal.","bild":"pegel","wert":0.8,"farbe":"#a58bff","spiel":"mikro","hinweis":"Klopfen Sie ans Mikrofon"},{"titel":"Der Lautsprecher","text":"Er geht den umgekehrten Weg: Das Signal bewegt die Membran, die Membran bewegt die Luft.","bild":"membran","wert":1.0,"farbe":"#a58bff","spiel":"membran","hinweis":"Tippen Sie auf die Membran"},{"titel":"Welcher dieser drei Lautsprecher spielt die tiefsten Töne?","antworten":["Der kleine","Der mittlere","Der grosse"],"richtig":2,"warum":"Tiefe Töne müssen viel Luft bewegen. Das schafft die grosse Membran.","bild":"dreiboxen","wert":1.0,"zeigen":true,"farbe":"#a58bff","spiel":"dreiboxen","hinweis":"Schauen Sie genau hin","danach":"Jetzt antippen und hören"},{"titel":"Der Subwoofer","text":"Er spielt nur die tiefsten Töne. Man spürt sie auch im Bauch.","bild":"membran","wert":0.5,"farbe":"#a58bff","spiel":"bass","hinweis":"Halten Sie gedrückt"},{"titel":"Das Mischpult","text":"Hier werden viele einzelne Signale zu einem Klangbild.","bild":"pegel","wert":1.0,"farbe":"#ff7ab8","spiel":"mischpult","hinweis":"Schieben Sie die Regler"},{"titel":"Digitaler Ton","text":"Eine CD speichert 44 100 Messwerte pro Sekunde und Kanal.","bild":"stufen","wert":1.0,"farbe":"#3fd0e6","spiel":"digital","hinweis":"Ziehen Sie: Wie viele Messwerte braucht Musik?"},{"titel":"Diesmal vergehen neun Sekunden bis zum Donner. Wie weit ist das Gewitter?","antworten":["Etwa 1 Kilometer","Etwa 3 Kilometer","Etwa 9 Kilometer"],"richtig":1,"warum":"Drei Sekunden sind ein Kilometer, neun Sekunden sind drei.","bild":"echo","wert":0.8,"farbe":"#8fa8ff","spiel":"blitz","hinweis":"Tippen Sie und zählen Sie mit","sek":9},{"titel":"Im Konzert","text":"Musik darf laut sein. Die Ohren brauchen danach eine Pause.","bild":"pegel","wert":1.1,"farbe":"#ff7ab8","spiel":"konzert","hinweis":"Tippen Sie: Musik an"},{"titel":"Gehörschutz","text":"Er senkt den Pegel und lässt die Musik übrig.","bild":"pegel","wert":0.35,"farbe":"#ff7ab8","spiel":"schutz","hinweis":"Tippen Sie: mit und ohne Gehörschutz"},{"titel":"Was braucht der Schall, damit man ihn hört?","antworten":["Etwas, das schwingen kann","Licht","Wärme"],"richtig":0,"warum":"Luft, Wasser oder Stahl: Hauptsache, es kann schwingen.","bild":"teilchen","wert":1.0,"farbe":"#ffb842","spiel":"teilchen","hinweis":"Stossen Sie die Teilchen an"},{"titel":"Die Stille","text":"Auch Pausen gehören zur Musik.","bild":"welle","wert":0.25,"farbe":"#a58bff","spiel":"pause","hinweis":"Tippen Sie und achten Sie auf die Pause","textWeb":"Auch Pausen gehören zur Musik. Beethovens Fünfte beginnt sogar mit einer."},{"titel":"Schall ist überall","text":"Achten Sie auf dem Heimweg auf drei Geräusche, die Ihnen sonst entgehen.","bild":"ringe","wert":1.0,"farbe":"#ffb842","spiel":"ueberall","hinweis":"Tippen Sie die drei Geräusche an"},{"titel":"Ihre Inhalte","text":"Texte, Bilder und Fragen liegen in einer Datei. Sie lassen sich austauschen, ohne die App neu zu programmieren.","bild":"stufen","wert":1.0,"farbe":"#3fd0e6","spiel":"inhalte","hinweis":"Tippen Sie eine Farbe an","textWeb":"Texte, Bilder, Farben und Fragen liegen in einer Datei. Sie lassen sich austauschen, ohne die App neu zu programmieren."},{"titel":"Ihr Ergebnis","ende":true,"bild":"welle","wert":1.4,"farbe":"#ffb842","spiel":"ergebnis","hinweis":""}];
 const SPERRE = .35, RUHE = 180;
 const jetzt = () => performance.now() / 1000;
-let nr = 0, gew = {}, vor = true, lw = -1, lb = jetzt();
+let nr = 0, gew = {}, vor = true, lw = -1, lb = jetzt(), seit = lb, spiel = null;
 const fragen = F.map((f, i) => f.antworten ? i : -1).filter(i => i >= 0);
 const punkte = () => fragen.filter(i => gew[i] === F[i].richtig).length;
 const offen = () => !!F[nr].antworten && gew[nr] === undefined;
-function gehe(z) { const t = jetzt(); if (z < 0 || z >= F.length || t - lw < SPERRE) return; vor = z > nr; nr = z; lw = t; lb = t; zeige(); }
+function gehe(z) { const t = jetzt(); if (z < 0 || z >= F.length || t - lw < SPERRE) return; vor = z > nr; nr = z; lw = t; lb = t; betreten(); }
 function starten() { if (nr === 0) { gew = {}; gehe(1); } }
 function weiter() { if (offen()) return; nr === 0 ? starten() : gehe(nr + 1); }
 function zurueck() { gehe(nr - 1); }
-function antworte(i) { const t = jetzt(); if (!offen() || t - lw < SPERRE) return; gew[nr] = i; lb = t; zeige(true); }
-function neu() { gew = {}; vor = false; nr = 0; lw = jetzt(); lb = lw; zeige(); }
+function antworte(i) {
+  const t = jetzt(); if (!offen() || t - lw < SPERRE) return; gew[nr] = i; lb = t;
+  const gut = i === F[nr].richtig, b = document.querySelectorAll(".a")[F[nr].richtig], r = b && b.getBoundingClientRect(); ton();
+  if (gut) { const f = MELODIE[fragen.indexOf(nr)][1]; note(f, 1.4, .3, { hall: .5 }); note(f * 2, 1.1, .1, { in: .07, hall: .5 }); note(f * 3, .8, .05, { in: .14, hall: .5 }); if (r) welleAus((r.left + r.width / 2) / u, (r.top + r.height / 2) / u); }
+  else note(150, .35, .22, { typ: "sine", nach: 95 });
+  zeige(true); if (spiel && spiel.antwort) spiel.antwort(gut); hinweis();
+}
+function neu() { gew = {}; vor = false; nr = 0; lw = jetzt(); lb = lw; betreten(); }
 
+// ---------- Ton: alles im Gerät erzeugt, keine Tondateien ----------
+let ac = null, mix, hall, ana, aus, seite, sanft, rauschP, stumm = false, laut = 0;
+const daten = new Uint8Array(1024), grenze = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+// Zehn Töne für zehn richtige Antworten: Beethoven, Ode an die Freude (Stufe im Notensystem, Frequenz).
+const TON = { c: [0, 261.63], d: [1, 293.66], e: [2, 329.63], f: [3, 349.23], g: [4, 392] }, MELODIE = [..."eefggfedcc"].map(k => TON[k]);
+function raumklang(sek, p) { const n = Math.floor(ac.sampleRate * sek), b = ac.createBuffer(2, n, ac.sampleRate); for (let k = 0; k < 2; k++) { const d = b.getChannelData(k); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, p); } return b; }
+function ton() {
+  if (!ac) {
+    const K = window.AudioContext || window.webkitAudioContext; if (!K) return false;
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    try { ac = new K(); } catch (e) { return false; }
+    mix = ac.createGain(); mix.gain.value = .85;
+    const k = ac.createDynamicsCompressor(); k.threshold.value = -12; k.ratio.value = 10; k.attack.value = .004; k.release.value = .16;
+    ana = ac.createAnalyser(); ana.fftSize = 1024; aus = ac.createGain(); aus.gain.value = stumm ? 0 : 1;
+    hall = ac.createConvolver(); hall.buffer = raumklang(2.1, 2.6); const hg = ac.createGain(); hg.gain.value = .55; hall.connect(hg); hg.connect(mix);
+    mix.connect(k); k.connect(ana); ana.connect(aus); aus.connect(ac.destination);
+    sanft = ac.createPeriodicWave(new Float32Array(7), new Float32Array([0, 1, .34, .17, .08, .04, .02]));
+    rauschP = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = rauschP.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    neueSeite();
+  }
+  if (ac.state !== "running") { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); }
+  return true;
+}
+function neueSeite() { if (!ac) return; const alt = seite; if (alt) { alt.gain.setTargetAtTime(0, ac.currentTime, .05); setTimeout(() => alt.disconnect(), 500); } seite = ac.createGain(); seite.connect(mix); }
+function halle(k, a) { const g = ac.createGain(); g.gain.value = a; k.connect(g); g.connect(hall); }
+function note(f, d = .6, v = .25, o = {}) {
+  if (!ac) return; const t = ac.currentTime + Math.max(0, o.in || 0), s = ac.createOscillator(), g = ac.createGain();
+  o.typ ? s.type = o.typ : s.setPeriodicWave(sanft); s.frequency.setValueAtTime(f, t); if (o.nach) s.frequency.exponentialRampToValueAtTime(o.nach, t + d * (o.wie || 1)); if (o.cent) s.detune.value = o.cent;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + (o.an || .008)); if (o.steht) g.gain.setValueAtTime(v, t + d * .75); g.gain.exponentialRampToValueAtTime(.0006, t + d);
+  s.connect(g); g.connect(o.ziel || seite); if (o.hall) halle(g, o.hall); s.start(t); s.stop(t + d + .05);
+}
+function rausch(d, v, o = {}) {
+  if (!ac) return; const t = ac.currentTime + Math.max(0, o.in || 0), s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = rauschP; s.loop = true; b.type = o.typ || "bandpass"; b.frequency.setValueAtTime(o.f || 1500, t); if (o.nach) b.frequency.exponentialRampToValueAtTime(o.nach, t + d); b.Q.value = o.q || .8;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + (o.an || .003)); g.gain.exponentialRampToValueAtTime(.0006, t + d);
+  s.connect(b); b.connect(g); g.connect(o.ziel || seite); if (o.hall) halle(g, o.hall); if (o.raum) g.connect(o.raum); s.start(t, Math.random()); s.stop(t + d + .05);
+}
+// Gehaltener Ton, der dem Finger folgt.
+function stimme(o = {}) {
+  if (!ac) return null; const s = ac.createOscillator(), g = ac.createGain(); o.typ ? s.type = o.typ : s.setPeriodicWave(sanft); g.gain.value = 0; s.connect(g); g.connect(seite); if (o.hall) halle(g, o.hall); s.start();
+  return { setze(f, l, z = .02) { const t = ac.currentTime; s.frequency.setTargetAtTime(grenze(f, 10, 21000), t, z); g.gain.setTargetAtTime(l, t, .03); }, weg(z = .05) { const t = ac.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, z); s.stop(t + z * 8); } };
+}
+const klatsch = (o = {}) => { rausch(.05, .9, { f: 1700, q: 1.2, ...o }); rausch(.13, .4, { f: 1100, q: .9, ...o }); };
+const donner = i => { rausch(.5, 1, { typ: "lowpass", f: 1300, nach: 160, in: i, hall: .5 }); rausch(3.6, .9, { typ: "lowpass", f: 300, nach: 55, in: i + .04, hall: .7 }); rausch(2, .6, { typ: "lowpass", f: 200, nach: 60, in: i + .9, an: .3 }); };
+const knall = () => { rausch(2.4, 1, { typ: "lowpass", f: 2400, nach: 60, hall: .6 }); note(110, 1.5, .8, { typ: "sine", nach: 28 }); };
+const glocke = v => [[880, 1, 2.4], [1762, .5, 1.7], [2118, .4, 1.3], [2640, .28, 1], [3700, .16, .6]].forEach(([f, a, d]) => note(f, d, v * a * .3, { typ: "sine", an: .002 }));
+function musik() {
+  const T = 60 / 106 / 4, k = [0, 1, 2, 3].map(() => { const g = ac.createGain(); g.gain.value = .8; return g; }), raus = ac.createGain(), tp = ac.createBiquadFilter(), schlag = []; tp.type = "lowpass"; tp.frequency.value = 1100;
+  k[2].connect(tp); tp.connect(raus); [0, 1, 3].forEach(i => k[i].connect(raus)); raus.connect(seite);
+  const AK = [[220, 261.63, 329.63], [174.61, 220, 261.63], [196, 261.63, 329.63], [196, 246.94, 293.66]], BS = [110, 87.31, 130.81, 98],
+    ME = [[659, 0, 0, 587, 0, 0, 523, 0, 587, 0, 659, 0, 440, 0, 0, 0], [523, 0, 0, 587, 0, 0, 523, 0, 440, 0, 349, 0, 440, 0, 0, 0], [659, 0, 0, 784, 0, 0, 659, 0, 587, 0, 523, 0, 587, 0, 659, 0], [587, 0, 0, 494, 0, 0, 392, 0, 494, 0, 587, 0, 784, 0, 0, 0]];
+  let i = 0, n = ac.currentTime + .06;
+  const takt = () => { if (n < ac.currentTime - .5) n = ac.currentTime + .05;
+    while (n < ac.currentTime + .28) { const s = i % 16, b = (i >> 4) % 4, d = n - ac.currentTime;
+      if (s % 4 === 0) { note(160, .3, .85, { typ: "sine", nach: 44, wie: .5, in: d, ziel: k[0] }); schlag.push(n); if (schlag.length > 8) schlag.shift(); }
+      if (s % 8 === 4) rausch(.17, .42, { f: 1900, in: d, ziel: k[0] });
+      if (s % 4 === 2) rausch(.05, .16, { typ: "highpass", f: 7500, in: d, ziel: k[0] });
+      if ([0, 3, 6, 8, 11, 14].includes(s)) note(BS[b], T * 2.4, .4, { typ: "triangle", in: d, ziel: k[1] });
+      if (s === 0) AK[b].forEach(f => [-7, 7].forEach(ct => note(f, T * 16, .055, { typ: "sawtooth", an: .1, steht: 1, cent: ct, in: d, ziel: k[2] })));
+      if (ME[b][s]) note(ME[b][s], .42, .17, { in: d, ziel: k[3] });
+      i++; n += T; } };
+  const uhr = setInterval(takt, 70); takt();
+  return { k, raus, takt: () => { const t = ac.currentTime, l = schlag.filter(x => x <= t).pop(); return l === undefined ? 0 : Math.exp(-(t - l) * 7); }, stop() { clearInterval(uhr); raus.gain.setTargetAtTime(0, ac.currentTime, .06); } };
+}
+
+// ---------- Seite aufbauen ----------
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const OK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#5cd18f"/><polyline points="7 12.5 10.5 16 17 8.5" fill="none" stroke="#0e121a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const NEIN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f26b61"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#0e121a" stroke-width="2.6" stroke-linecap="round"/></svg>';
-const RUND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>';
+const SVG = (p, o = 'fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"') => `<svg viewBox="0 0 24 24" ${o}>${p}</svg>`;
+const OK = SVG('<circle cx="12" cy="12" r="11" fill="#5cd18f"/><polyline points="7 12.5 10.5 16 17 8.5" fill="none" stroke="#0a0d14" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>', ""), NEIN = SVG('<circle cx="12" cy="12" r="11" fill="#ff7d72"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#0a0d14" stroke-width="2.8" stroke-linecap="round"/>', "");
+const RUND = SVG('<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>'), FINGER = SVG('<path d="M9 11V5a2 2 0 0 1 4 0v6l5.2 1.1a2.4 2.4 0 0 1 1.8 2.7l-.7 4A3.8 3.8 0 0 1 15.500 22h-3a4 4 0 0 1-3.100-1.500L5 15a1.700 1.700 0 0 1 2.500-2.200L9 14z"/>');
+const LAUT = SVG('<path d="M3 9.500v5h3.500L11 18.500v-13L6.500 9.500z" fill="currentColor"/><path d="M14.500 9a4.200 4.200 0 0 1 0 6M17.500 6.500a8 8 0 0 1 0 11"/>'), LEISE = SVG('<path d="M3 9.500v5h3.500L11 18.500v-13L6.500 9.500z" fill="currentColor"/><path d="M15 9.500l5 5M20 9.500l-5 5"/>');
+const urteil = p => p === 10 ? "Alle Töne getroffen. Ihre Melodie ist komplett." : p === 9 ? "Fast perfekt. Nur ein Ton fehlt noch." : p >= 7 ? "Stark. Nur wenige Töne fehlen noch." : p >= 4 ? "Die Melodie ist schon zu erkennen." : p >= 1 ? "Die ersten Töne haben Sie. Gleich nochmals?" : "Noch ist es still. Gleich nochmals?";
+$("bal").innerHTML = F.map((f, i) => `<i style="height:${f.antworten ? 100 : 26 + 44 * Math.abs(Math.sin(i * 1.9) * Math.cos(i * .7))}%"></i>`).join("");
+function kopf() {
+  const f = F[nr], p = punkte(), s = hoch ? 2 : 3.5, b = hoch ? 7.3 : 17.6;
+  $("kopf").innerHTML = (nr > 0 && !f.ende ? `<button class="rk" id="neu" aria-label="Neu starten">${RUND}<span>Neu starten</span></button>` : "")
+    + (f.antworten ? `<span class="fn">Frage ${fragen.indexOf(nr) + 1} von ${fragen.length}</span>` : "") + '<span class="sp"></span>'
+    + (nr > 0 ? '<span class="no" aria-hidden="true">' + fragen.map((i, k) => `<i class="${gew[i] === undefined ? "" : (gew[i] === F[i].richtig ? "g" : "f")}" style="left:calc(var(--u)*${(hoch ? 2 : 4) + k * b});bottom:calc(var(--u)*${(MELODIE[k][0] - 2) * s - (hoch ? 2.4 : 4.3)})"></i>`).join("") + `</span><span class="pz">${p === 1 ? "1 Punkt" : p + " Punkte"}</span>` : "")
+    + `<button class="rk${stumm ? " aus" : ""}" id="ton" aria-label="${stumm ? "Ton einschalten" : "Ton ausschalten"}">${stumm ? LEISE : LAUT}</button>`;
+}
 function zeige(still) {
-  const f = F[nr], q = !!f.antworten, w = gew[nr], p = punkte();
-  let h = `<h1 class="${q ? "q" : ""}">${esc(f.titel)}</h1>`;
-  if (f.text) h += `<p class="t">${esc(f.text)}</p>`;
-  if (q) {
-    const gut = w === f.richtig;
-    h += '<div class="aw">' + f.antworten.map((a, i) => {
-      const c = w === undefined ? "" : (i === f.richtig ? " gut" : (i === w ? " falsch" : " aus"));
-      return `<button class="a${c}" data-i="${i}"${w === undefined ? "" : " disabled"}><span>${esc(a)}</span>${w === undefined ? "" : (i === f.richtig ? OK : (i === w ? NEIN : ""))}</button>`;
-    }).join("") + `<div class="ur"><b class="${gut ? "g" : "n"}">${w === undefined ? "&nbsp;" : (gut ? "Richtig, ein Punkt für Sie." : "Nicht ganz.")}</b><span>${w === undefined ? "&nbsp;" : esc(f.warum || "")}</span></div></div>`;
-  }
-  if (nr === 0) h += '<button class="gross" id="start">Starten</button><p class="hin">Vorschau im Browser. Die iPad-App läuft ohne Internet.</p>';
-  if (f.ende) h += `<div class="erg"><b>${p}</b><span>von ${fragen.length} Punkten</span></div><button class="gross" id="nochmal">Nochmals starten</button>`;
-  const b = $("blatt"); b.innerHTML = h; b.className = (q ? "q" : "") + (f.zeigen ? " z" : "") + (still ? "" : (vor ? " vr" : " vl"));
-  $("kopf").innerHTML = (nr > 0 && !f.ende ? `<button id="neu" aria-label="Neu starten">${RUND}<span>Neu starten</span></button>` : "")
-    + (q ? `<span class="fn">Frage ${fragen.indexOf(nr) + 1} von ${fragen.length}</span>` : "") + '<span class="sp"></span><span class="pk">'
-    + fragen.map(i => `<i class="${gew[i] === undefined ? "" : (gew[i] === F[i].richtig ? "g" : "f")}"></i>`).join("") + `</span><span class="pz">${p === 1 ? "1 Punkt" : p + " Punkte"}</span>`;
-  $("zur").disabled = nr === 0; $("wei").disabled = offen() || nr === F.length - 1;
-  $("bal").firstChild.style.width = (100 * (nr + 1) / F.length) + "%";
-  oben();
+  const f = F[nr], q = !!f.antworten, w = gew[nr], zu = w === undefined, gut = w === f.richtig, p = punkte();
+  let h = `<h1 class="${q ? "q" : (nr === 0 ? "s" : "")}">${esc(f.titel)}</h1>`;
+  if (f.text) h += `<p class="t">${esc(f.textWeb || f.text)}</p>`;
+  if (q) h += '<div class="aw">' + f.antworten.map((a, i) => `<button class="a${zu ? "" : (i === f.richtig ? " gut" : (i === w ? " falsch" : " aus"))}" data-i="${i}"${zu ? "" : " disabled"}><em>${"ABC"[i]}</em><span>${esc(a)}</span>${zu ? "" : (i === f.richtig ? OK : (i === w ? NEIN : ""))}</button>`).join("")
+    + `</div><div class="ur${zu ? " zu" : ""}"><b class="${gut ? "g" : "n"}">${gut ? "Richtig, ein Punkt für Sie." : "Nicht ganz."}</b><span>${esc(f.warum || "")}</span></div>`;
+  if (nr === 0) h += '<button class="gross" id="start">Starten</button><p class="hin">Am besten mit Ton. Vorschau im Browser, die iPad-App läuft ohne Internet.</p>';
+  if (f.ende) h += `<div class="erg"><b id="zahl">${p}</b><span>von ${fragen.length} Punkten</span></div><p class="t">${esc(urteil(p))}</p><div class="rei"><button class="gross" id="nochmal">Nochmals starten</button><button class="zwei" id="hoeren">Melodie hören</button></div>`;
+  const b = $("blatt"); b.innerHTML = h; b.className = (q ? "q" : (nr === 0 ? "s" : "")) + (still ? "" : (vor ? " vr" : " vl"));
+  kopf(); $("zur").disabled = nr === 0; $("wei").disabled = offen() || nr === F.length - 1; $("wei").classList.toggle("an", q && !zu);
+  [...$("bal").children].forEach((e, i) => e.className = i < nr ? "d" : (i === nr ? "j" : ""));
+  buehne();
+}
+function hinweis(ruhig) { const f = F[nr], s = f.danach && !offen() ? f.danach : f.hinweis; $("tipp").innerHTML = s ? FINGER + `<span>${esc(s)}</span>` : ""; $("tipp").classList.toggle("ruhig", !!ruhig); }
+function betreten(still) {
+  if (spiel && spiel.stop) spiel.stop(); neueSeite(); seit = jetzt(); const f = F[nr];
+  farZ = [1, 3, 5].map(i => parseInt(f.farbe.slice(i, i + 2), 16)); document.documentElement.style.setProperty("--akzent", f.farbe);
+  spiel = SPIELE[f.spiel](f); zeige(still); hinweis(); if (spiel.antwort && f.antworten && gew[nr] !== undefined) spiel.antwort(null);
 }
 document.addEventListener("click", e => {
-  const t = e.target.closest("button"); if (!t) return;
+  ton(); const t = e.target.closest("button"); if (!t) return; lb = jetzt();
   if (t.dataset.i !== undefined) antworte(+t.dataset.i);
   else if (t.id === "start") starten();
   else if (t.id === "nochmal" || t.id === "neu") neu();
+  else if (t.id === "hoeren") spiel.spiele();
+  else if (t.id === "ton") { stumm = !stumm; if (ac) aus.gain.setTargetAtTime(stumm ? 0 : 1, ac.currentTime, .03); kopf(); }
   else if (t.id === "wei") weiter();
   else if (t.id === "zur") zurueck();
 });
-let px = null, py = 0;
-addEventListener("pointerdown", e => { px = e.clientX; py = e.clientY; lb = jetzt(); });
-addEventListener("pointerup", e => { if (px === null) return; const dx = e.clientX - px, dy = e.clientY - py; px = null;
-  if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) dx < 0 ? weiter() : zurueck(); });
-addEventListener("keydown", e => { lb = jetzt(); if (e.key === "ArrowRight") weiter(); else if (e.key === "ArrowLeft") zurueck(); });
+
+// ---------- Finger: auf der Bühne spielen, daneben wischen ----------
+const cv = $("bild"), c = cv.getContext("2d");
+let akt = null, px = null, py = 0, S = { x: 0, y: 0, w: 1, h: 1 };
+const ort = e => [e.clientX / u - S.x, e.clientY / u - S.y];
+cv.addEventListener("pointerdown", e => { const [x, y] = ort(e); if (akt !== null || x < -16 || y < -16 || x > S.w + 16 || y > S.h + 40) return; ton(); akt = e.pointerId; try { cv.setPointerCapture(akt); } catch (g) {} lb = jetzt(); if (spiel.ab) { spiel.ab(x, y, S); hinweis(true); } });
+cv.addEventListener("pointermove", e => { if (akt === e.pointerId) { lb = jetzt(); if (spiel.zieh) spiel.zieh(...ort(e), S); } });
+const los = e => { if (akt === e.pointerId) { akt = null; ton(); if (spiel.auf) spiel.auf(...ort(e), S); } };
+cv.addEventListener("pointerup", los); cv.addEventListener("pointercancel", los);
+addEventListener("pointerdown", e => { lb = jetzt(); px = akt === null ? e.clientX : null; py = e.clientY; });
+addEventListener("pointerup", e => { if (px === null) return; const dx = e.clientX - px, dy = e.clientY - py; px = null; if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) dx < 0 ? weiter() : zurueck(); });
+addEventListener("keydown", e => { lb = jetzt(); ton(); if (e.key === "ArrowRight") weiter(); else if (e.key === "ArrowLeft") zurueck(); else if ("123".includes(e.key)) antworte(+e.key - 1); });
+document.addEventListener("visibilitychange", () => { if (document.hidden && ac) { if (spiel.auf && akt !== null) { akt = null; spiel.auf(0, 0, S); } ac.suspend(); } else if (ac) ac.resume(); });
 setInterval(() => { if ((nr > 0 || Object.keys(gew).length) && jetzt() - lb > RUHE) neu(); }, 5000);
 
-// Bewegte Bilder wie in der App (Quellen/App.swift, struct Bild).
-const cv = $("bild"), c = cv.getContext("2d"), GRUND = "#0e121a", GUT = "#5cd18f", FALSCH = "#f26b61";
-const A = a => `rgba(255,184,66,${a})`;
-const kreis = (x, y, r) => { c.beginPath(); c.arc(x, y, Math.max(r, 0), 0, 7); };
-function male(art, wert, W, H, t, xr) {
-  const mx = W * .76, my = H * .48, g = Math.PI / 180;
-  c.lineCap = "butt";
-  switch (art) {
-  case "welle":
-    for (let k = 0; k < 7; k++) { c.beginPath();
-      for (let x = 0; x <= (xr || W) + 6; x += 6) { const y = H * .5 + Math.sin(x / W * Math.PI * 2 * 2.2 * wert + t * (1.6 + k * .12)) * H * .2 * Math.min(1, .35 + wert * .5) * (1 - k * .12); x ? c.lineTo(x, y) : c.moveTo(x, y); }
-      c.strokeStyle = A(.85 - k * .11); c.lineWidth = k ? 2 : 5; c.stroke(); }
-    break;
-  case "ringe":
-    for (let k = 0; k < 9; k++) { const f = (t * .22 * wert + k / 9) % 1; kreis(mx, my, f * W * .42); c.strokeStyle = A((1 - f) * .9); c.lineWidth = 4; c.stroke(); }
-    kreis(mx, my, 16); c.fillStyle = A(1); c.fill(); break;
-  case "echo": { const wand = W * .95; c.fillStyle = "rgba(255,255,255,.5)"; c.fillRect(wand, H * .14, 12, H * .66);
-    for (let k = 0; k < 3; k++) { const f = (t * .28 + k / 3) % 1, hin = f < .5, w = hin ? f * 2 : 2 - f * 2, x = W * .56 + (wand - W * .56) * w;
-      c.beginPath(); c.arc(x + (hin ? -150 : 150), my, 170, (hin ? -38 : 142) * g, (hin ? 38 : 218) * g); c.strokeStyle = hin ? A(1) : GUT; c.lineWidth = 6; c.stroke(); }
-    break; }
-  case "pegel": { const n = 18, b = W * .5 / n;
-    for (let k = 0; k < n; k++) { const w = Math.abs(Math.sin(t * 2.1 + k * .7)) * .6 + Math.abs(Math.sin(t * 3.3 + k * 1.9)) * .4, h = Math.max(10, H * .6 * wert * w);
-      c.fillStyle = h > H * .5 ? FALSCH : A(.9); c.beginPath(); c.roundRect ? c.roundRect(W * .48 + k * b, H * .78 - h, b * .62, h, 6) : c.rect(W * .48 + k * b, H * .78 - h, b * .62, h); c.fill(); }
-    break; }
-  case "teilchen":
-    for (let i = 0; i < 15; i++) for (let j = 0; j < 11; j++) { if (wert < .3 && (i * 7 + j * 5) % 13) continue;
-      kreis(W * .5 + i * W * .034 + (wert < .3 ? 0 : Math.sin(t * 3.4 * wert - i * .75) * 15) + 6.5, H * .14 + j * H * .065 + 6.5, 6.5); c.fillStyle = A(wert < .3 ? .45 : .9); c.fill(); }
-    break;
-  case "membran": { const s = 1 + Math.sin(t * 9 * wert) * .035;
-    [230, 200, 150, 70].forEach((r, k) => { kreis(mx, my, r * (k ? s : 1)); c.fillStyle = ["rgba(255,255,255,.12)", GRUND, A(.35), A(1)][k]; c.fill(); c.strokeStyle = A(.7); c.lineWidth = 3; c.stroke(); });
-    break; }
-  case "zweiwellen":
-    [5, 1.5].forEach((n, k) => { c.beginPath();
-      for (let x = W * .6, e = 1; x <= W * .96; x += 4, e = 0) { const y = H * (k ? .62 : .34) + Math.sin((x / W - .6) / .36 * 2 * Math.PI * n - t * 2.4) * H * .085; e ? c.moveTo(x, y) : c.lineTo(x, y); }
-      c.strokeStyle = k ? A(1) : "rgba(255,255,255,.9)"; c.lineWidth = 8; c.lineCap = "round"; c.stroke(); });
-    break;
-  case "dreiboxen":
-    [[.63, 34], [.725, 62], [.87, 108]].forEach(([x, q]) => [q, q * .86, q * .3].forEach((r, k) => { kreis(W * x, H * .5, r); c.fillStyle = ["rgba(255,255,255,.16)", GRUND, A(1)][k]; c.fill(); c.strokeStyle = A(.8); c.lineWidth = 3; c.stroke(); }));
-    break;
-  default: { const n = 26, b = W * .5 / n;
-    for (let k = 0; k < n; k++) { const h = (Math.sin(k * .5 + t * 1.4) * .5 + .5) * H * .44 + 20; c.fillStyle = A(.35 + .6 * k / n); c.fillRect(W * .48 + k * b, H * .76 - h, b - 3, h); } }
-  }
-}
-// Hochformat: das Bild sitzt als Band unter der Kopfzeile, der Text darunter.
-const FENSTER = { zweiwellen: [.57, .99, .2, .76], dreiboxen: [.585, .975, .35, .65] }, BAND_OBEN = 56;
-const bandH = () => { const f = F[nr]; return f.antworten ? (f.zeigen ? 186 : 130) : 210; };
+// ---------- Zeichnen ----------
+let far = [255, 184, 66], farZ = far.slice(), effekte = [], hellT = -9;
+const C = (a = 1) => `rgba(${far[0] | 0},${far[1] | 0},${far[2] | 0},${a})`, WS = (a = 1) => `rgba(255,255,255,${a})`, GR = (a = 1) => `rgba(92,209,143,${a})`, RO = (a = 1) => `rgba(255,125,114,${a})`, PI2 = Math.PI * 2;
+const kreis = (x, y, r) => { c.beginPath(); c.arc(x, y, Math.max(r, 0), 0, PI2); };
+function glut(f = C, b = 4, st = 1) { c.lineJoin = c.lineCap = "round"; c.strokeStyle = f(.08 * st); c.lineWidth = b * 6; c.stroke(); c.strokeStyle = f(.2 * st); c.lineWidth = b * 2.6; c.stroke(); c.strokeStyle = f(.96 * st); c.lineWidth = b; c.stroke(); }
+function punkt(x, y, r, f = C, st = 1) { kreis(x, y, r * 2.7); c.fillStyle = f(.08 * st); c.fill(); kreis(x, y, r * 1.6); c.fillStyle = f(.2 * st); c.fill(); kreis(x, y, r); c.fillStyle = f(st); c.fill(); }
+function text(s, x, y, g, f = WS(.92), al = "center", w = 700) { c.font = `${w} ${g}px -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif`; c.textAlign = al; c.textBaseline = "middle"; c.fillStyle = f; c.fillText(s, x, y); }
+function kasten(x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)) : c.rect(x, y, w, h); }
+function linie(fn, x0, x1, dx = 5) { c.beginPath(); c.moveTo(x0, fn(x0)); for (let x = x0 + dx; x < x1; x += dx) c.lineTo(x, fn(x)); c.lineTo(x1, fn(x1)); }
+const Z = (n, k = 0) => k ? n.toFixed(k).replace(".", ",") : String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, " ");
+const passt = (z, g, b, w) => { c.font = `${w} ${g}px -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif`; return g * Math.min(1, b / c.measureText(z).width); };
+const wert = (z, e, s) => { const g = Math.min(70, s.h * .17, s.w * .15); text(z, s.w / 2, g * .62, passt(z, g, s.w, 800), WS(.96), "center", 800); text(e, s.w / 2, g * 1.38, passt(e, Math.max(13, g * .34), s.w, 600), WS(.6), "center", 600); return g * 1.7; };
+const welleAus = (x, y) => effekte.push([jetzt(), x, y]);
+const penta = q => { const n = Math.round(grenze(q) * 12); return 196 * Math.pow(2, ([0, 2, 4, 7, 9][n % 5] + 12 * Math.floor(n / 5)) / 12); };
+function mensch(x, b, g, f) { c.fillStyle = f; kreis(x, b - g * .88, g * .12); c.fill(); for (const [a, o, w, h, r] of [[-.16, .73, .32, .38, .09], [-.15, .44, .135, .44, .05], [.015, .44, .135, .44, .05], [-.265, .71, .09, .36, .045], [.175, .71, .09, .36, .045]]) { kasten(x + a * g, b - o * g, w * g, h * g, r * g); c.fill(); } }
+function box(x, y, r, a = 0, f = C) { kreis(x, y, r); c.fillStyle = WS(.1); c.fill(); c.strokeStyle = f(.75); c.lineWidth = Math.max(1.5, r * .035); c.stroke(); kreis(x, y, r * .84); c.fillStyle = "#0c1019"; c.fill(); const s = 1 + a * .09; kreis(x, y, r * .74 * s); c.fillStyle = f(.2 + a * .25); c.fill(); c.stroke(); kreis(x, y, r * .3 * s); c.fillStyle = f(1); c.fill(); }
+
+// ---------- Die Spiele, eines pro Folie ----------
+const SPIELE = {
+  welle() { let fx = .72, fy = .4, nah = 0, ziel = 0, v = null; return {
+    ab(x, y, s) { v = stimme({ hall: .4 }); ziel = 1; this.zieh(x, y, s); },
+    zieh(x, y, s) { fx = grenze(x / s.w); fy = grenze(y / s.h); if (v) v.setze(penta(fx), .07 + .22 * (1 - fy)); },
+    auf() { ziel = 0; if (v) v.weg(.09); v = null; },
+    male(t, s, dt) { nah += (ziel - nah) * Math.min(1, dt * 7); const m = s.h * (hoch ? .5 : .47);
+      for (let k = 6; k >= 0; k--) { linie(x => { const q = x / s.w, b = nah * Math.exp(-Math.pow((q - fx) / .16, 2)); return m + Math.sin(q * 13 + t * (1.4 + k * .13) + k * .42) * s.h * (.1 + .03 * Math.sin(t * .5)) * (1 - k * .11) + Math.sin(q * (30 + fx * 130) - t * 12 + k * .3) * b * s.h * .22 * (1.1 - fy) * (1 - k * .1); }, 0, s.w, 6); if (k) { c.strokeStyle = C(.5 - k * .065); c.lineWidth = 2; c.stroke(); } else glut(C, 4); }
+      if (nah > .02) punkt(fx * s.w, fy * s.h, 13 * nah, WS, nah); } }; },
+  blitz(f) { const sek = f.sek || 3; let t0 = -99, p = [], n = [], ruettel = false; return {
+    ab(x, y, s) { const b = s.h * .84; t0 = jetzt(); hellT = t0; ruettel = false; p = [[s.w * .25, s.h * .2]]; n = []; neueSeite();
+      while (p[p.length - 1][1] < b) { const [a, d] = p[p.length - 1]; p.push([a + (Math.random() - .5) * s.w * .11, Math.min(b, d + s.h * (.05 + Math.random() * .06))]); if (Math.random() < .4) n.push([a, d, a + (Math.random() - .5) * s.w * .3, d + s.h * .13]); }
+      rausch(.09, .2, { typ: "highpass", f: 2800 }); donner(sek); },
+    male(t, s) { const d = t - t0, b = s.h * .86, q = p.length ? p[p.length - 1] : [s.w * .25, b], mx = s.w * .87, m = Math.min(s.w, s.h), da = d >= sek && d < sek + 2.6, hell = d >= 0 ? Math.exp(-d * 5) : 0; c.save();
+      if (d >= sek && d < sek + .9) { const z = 10 * (1 - (d - sek) / .9); c.translate((Math.random() - .5) * z, (Math.random() - .5) * z); }
+      c.strokeStyle = WS(.1); c.lineWidth = 1.4; c.beginPath(); for (let i = 0; i < 40; i++) { const rx = (i * 97 % 100) / 100 * s.w, ry = ((i * 53 % 100) / 100 + t * 1.4) % 1 * s.h * .64 + s.h * .2; c.moveTo(rx, ry); c.lineTo(rx - 3, ry + 14); } c.stroke();
+      for (const [wx, wy, r] of [[.1, .15, .1], [.24, .11, .14], [.4, .13, .12], [.53, .16, .08], [.32, .17, .1]]) { kreis(wx * s.w, wy * s.h + r * m * .1, r * m); c.fillStyle = `rgb(${40 + hell * 190 | 0},${48 + hell * 190 | 0},${76 + hell * 170 | 0})`; c.fill(); }
+      c.strokeStyle = WS(.3); c.lineWidth = 2; c.beginPath(); c.moveTo(0, b); c.lineTo(s.w, b); c.stroke(); mensch(mx, b, m * .2, da ? C(1) : WS(.75));
+      if (d >= 0 && d < .55) { c.beginPath(); p.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); n.forEach(([a, e, g, h]) => { c.moveTo(a, e); c.lineTo(g, h); }); glut(WS, 4, 1 - d / .6); }
+      if (d >= 0 && d < sek) { const r = d / sek * (mx - q[0]); for (let k = 0; k < 3; k++) if (r > k * 13) { c.beginPath(); c.arc(q[0], b, r - k * 13, -1.35, -.02); c.strokeStyle = C(.95 - k * .3); c.lineWidth = 4 - k; c.stroke(); } text(String(Math.floor(d) || "Blitz"), s.w * .68, s.h * .28, m * (d < 1 ? .15 : .3), C(1), "center", 800); if (d >= 1) text(Math.floor(d) === 1 ? "Sekunde" : "Sekunden", s.w * .68, s.h * .28 + m * .2, m * .062, WS(.65)); }
+      if (da) text("Donner!", s.w * .68, s.h * .3, m * .15, C(1), "center", 800); c.restore(); } }; },
+  ping() { let r = []; return {
+    ab(x, y) { r = r.filter(q => !q[3]); r.push([jetzt(), x, y]); if (r.length > 5) r.shift(); note(1050, .9, .3, { hall: .5, an: .003 }); note(2100, .4, .08, { an: .003 }); },
+    male(t, s) { const w = s.h * .9, l = s.w; if (!r.length || t - r[r.length - 1][0] > 5) r.push([t, l * .14, s.h * .42, 1]);
+      c.strokeStyle = WS(.35); c.lineWidth = 2; c.beginPath(); c.moveTo(0, w); c.lineTo(l, w); for (let i = 0; i <= 10; i++) { c.moveTo(i / 10 * l, w); c.lineTo(i / 10 * l, w - (i % 5 ? 7 : 14)); } c.stroke(); const g = Math.min(17, l * .035); text("0", 4, w + g, g, WS(.6), "left"); text("500 Meter", l / 2, w + g, g, WS(.6)); text("1000 Meter", l, w + g, g, WS(.6), "right");
+      r = r.filter(([a]) => t - a < 5.2); r.forEach(([a, x, y, still]) => { const m = (t - a) * 343, q = m / 1000 * l, st = grenze(1.15 - m / 1100) * (still ? .55 : 1); for (let k = 0; k < 4; k++) if (q > k * 15) { kreis(x, y, q - k * 15); c.strokeStyle = C(st * (.9 - k * .22)); c.lineWidth = 4 - k * .8; c.stroke(); } punkt(x, y, 8, C, st); if (m < 1000 && x + q < l + 40) text(Z(m) + " m", Math.min(l - 34, x + q), y - 18, g * 1.25, WS(st), "center", 800); }); } }; },
+  teilchen() { let r = [], lz = 0; const los = (x, y, a = 1) => { r.push([jetzt(), x, y, a]); if (r.length > 7) r.shift(); }; return {
+    ab(x, y, s) { los(x, y); note(150 + 330 * (1 - y / s.h), .45, .4, { typ: "sine", nach: 90 }); rausch(.05, .18, { f: 900 }); lz = jetzt(); },
+    zieh(x, y, s) { if (jetzt() - lz > .13) { los(x, y, .7); lz = jetzt(); note(150 + 330 * (1 - y / s.h), .3, .2, { typ: "sine" }); } },
+    male(t, s) { const a = Math.max(24, Math.min(37, s.w / 13)), nx = Math.floor(s.w / a), ny = Math.floor(s.h / a), x0 = (s.w - (nx - 1) * a) / 2, y0 = (s.h - (ny - 1) * a) / 2; r = r.filter(q => t - q[0] < 2.6);
+      for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { let x = x0 + i * a, y = y0 + j * a, dx = Math.sin(t * 2.6 - i * .75) * a * .17, dy = 0, h = 0; for (const [q, px, py, st] of r) { const ex = x - px, ey = y - py, d = Math.hypot(ex, ey) || 1, w = d - (t - q) * 330; if (w > -95 && w < 95) { const k = Math.exp(-w * w / 1500) * st * (1 - (t - q) / 2.6); dx += ex / d * k * a * .75; dy += ey / d * k * a * .75; h += k; } } kreis(x + dx, y + dy, a * (.15 + Math.min(.15, h * .13))); c.fillStyle = h > .25 ? WS(.55 + Math.min(.45, h * .5)) : C(.55 + .3 * Math.sin(t * 2.6 - i * .75)); c.fill(); } } }; },
+  weltall() { let t0 = -99, film = true; const st = Array.from({ length: 70 }, () => [Math.random(), Math.random(), Math.random()]), tr = Array.from({ length: 70 }, () => [Math.random() * PI2, .25 + Math.random(), Math.random()]); let laeuft = 0; const bumm = () => { t0 = jetzt(); if (film) { knall(); hellT = t0; } }; return {
+    ab() { if (jetzt() - t0 < 1) return; neueSeite(); bumm(); }, antwort() { film = false; clearTimeout(laeuft); laeuft = setTimeout(() => { neueSeite(); bumm(); }, 900); }, stop() { clearTimeout(laeuft); },
+    male(t, s) { const d = t - t0, m = Math.min(s.w, s.h), x = s.w / 2 + Math.sin(t * .5) * m * .04, y = s.h * .5 + Math.cos(t * .7) * m * .03, g = m * .3; st.forEach(([a, b, q]) => { c.fillStyle = WS(.25 + .55 * q * Math.abs(Math.sin(t * q + q * 9))); c.fillRect(a * s.w, b * s.h, 1 + q * 2.4, 1 + q * 2.4); });
+      if (d > .12 && d < 3) { tr.forEach(([w, v, q], i) => { const r = m * .62 * v * (1 - Math.exp(-d * 1.9)); punkt(x + Math.cos(w) * r, y + Math.sin(w) * r, (2 + q * 6) * (1 - d / 3), i % 3 ? C : (i % 2 ? WS : (a => `rgba(255,170,70,${a})`)), 1 - d / 3); }); kreis(x, y, d * m * .42); c.strokeStyle = WS(grenze(.8 - d * .6)); c.lineWidth = 5; c.stroke(); }
+      if (d < .12 || d > 2.7) { c.save(); c.translate(x, y); c.rotate(-.5 + Math.sin(t * .6) * .05); const fl = .75 + .25 * Math.sin(t * 31); c.beginPath(); c.moveTo(-g * .62, -g * .13); c.lineTo(-g * (.8 + .32 * fl), 0); c.lineTo(-g * .62, g * .13); c.closePath(); c.fillStyle = "rgba(255,170,70,.9)"; c.fill(); c.beginPath(); c.moveTo(g * .95, 0); c.bezierCurveTo(g * .6, -g * .34, -g * .2, -g * .3, -g * .62, -g * .2); c.lineTo(-g * .62, g * .2); c.bezierCurveTo(-g * .2, g * .3, g * .6, g * .34, g * .95, 0); c.closePath(); c.fillStyle = "#e9ebf5"; c.fill(); for (const v of [-1, 1]) { c.beginPath(); c.moveTo(-g * .2, v * g * .24); c.lineTo(-g * .75, v * g * .52); c.lineTo(-g * .62, v * g * .16); c.closePath(); c.fillStyle = C(1); c.fill(); } kreis(g * .36, 0, g * .12); c.fillStyle = "#1b2233"; c.fill(); c.strokeStyle = C(1); c.lineWidth = g * .035; c.stroke(); c.restore(); }
+      const l = film ? "Im Film" : "Im Weltall", fz = Math.max(14, m * .055); kasten(s.w / 2 - fz * 3.2, 0, fz * 6.4, fz * 2, fz); c.fillStyle = film ? WS(.12) : C(.25); c.fill(); text(l, s.w / 2, fz, fz, WS(.95)); if (!film && d > .4 && d < 2.7) text("…", s.w / 2, s.h * .5, m * .2, WS(.9), "center", 800); } }; },
+  glocke() { let luft = 1, an = false, ls = 0; return {
+    ab(x, y, s) { an = true; this.zieh(x, y, s); }, zieh(x, y, s) { luft = grenze(1.12 - y / s.h * 1.25); },
+    male(t, s) { const m = Math.min(s.w * .8, s.h), x = s.w * .43, b = s.h * .9, w = m * .3, o = s.h * .1; if (t - ls > .85) { ls = t; if (an) glocke(Math.pow(luft, 1.6)); }
+      const sch = Math.sin((t - ls) * 26) * Math.exp(-(t - ls) * 3) * .28;
+      for (let i = 0; i < 60; i++) if (i / 60 < luft) { const px = x + (((i * 61 % 100) / 100 + Math.sin(t * .7 + i) * .03) - .5) * w * 1.75, py = o + w * .5 + ((i * 37 % 100) / 100) * (b - o - w * .6); kreis(px, py, 2.4); c.fillStyle = C(.55); c.fill(); }
+      c.beginPath(); c.moveTo(x - w, b); c.lineTo(x - w, o + w); c.arc(x, o + w, w, Math.PI, 0); c.lineTo(x + w, b); c.strokeStyle = WS(.55); c.lineWidth = 3.5; c.stroke(); kasten(x - w * 1.25, b, w * 2.5, s.h * .05, 6); c.fillStyle = WS(.3); c.fill();
+      const gy = o + (b - o) * .34, g = w * .52; c.save(); c.translate(x, gy); c.rotate(sch); c.beginPath(); c.moveTo(-g * .22, 0); c.bezierCurveTo(-g * .55, g * .3, -g * .45, g * .95, -g * .85, g * 1.25); c.lineTo(g * .85, g * 1.25); c.bezierCurveTo(g * .45, g * .95, g * .55, g * .3, g * .22, 0); c.closePath(); c.fillStyle = "#f3cf6a"; c.fill(); kreis(0, g * 1.4, g * .17); c.fill(); c.restore(); c.beginPath(); c.moveTo(x, o + 2); c.lineTo(x, gy); c.strokeStyle = WS(.4); c.lineWidth = 2; c.stroke();
+      if (an) for (let k = 0; k < 3; k++) { const r = ((t - ls) * 1.2 + k * .33) % 1; kreis(x, gy + g * .7, g * (1.1 + r * 2.6)); c.strokeStyle = C((1 - r) * .6 * Math.pow(luft, 1.4)); c.lineWidth = 3; c.stroke(); }
+      const rx = s.w * .9, ro = s.h * .12, rh = s.h * .74; kasten(rx - 7, ro, 14, rh, 7); c.fillStyle = WS(.14); c.fill(); kasten(rx - 7, ro + rh * (1 - luft), 14, rh * luft, 7); c.fillStyle = C(1); c.fill(); punkt(rx, ro + rh * (1 - luft), 15, WS); const fz = Math.max(13, m * .042); text("Luft", rx, ro - fz * 1.3, fz, WS(.7)); text(Z(luft * 100) + " %", rx, ro + rh + fz * 1.5, fz * 1.15, WS(.95)); if (an && luft < .04) text("Die Glocke schlägt weiter.", x, b + s.h * .085, fz, C(1)); } }; },
+  echo() { let q = .62, t0 = -99, m0 = 90; const met = () => 20 + q * 150; return {
+    ab(x, y, s) { this.zieh(x, y, s); }, zieh(x, y, s) { q = grenze((x / s.w - .3) / .62); }, auf() { t0 = jetzt(); m0 = met(); klatsch(); klatsch({ in: 2 * m0 / 343, hall: .15 }); },
+    male(t, s) { const m = Math.min(s.w, s.h), wx = s.w * (.3 + q * .62), hx = s.w * .13, b = s.h * .84, y = b - m * .2, z = 2 * m0 / 343, d = t - t0, w0 = s.w * (.3 + (m0 - 20) / 150 * .62), top = wert("Echo nach " + Z(2 * met() / 343, 1) + " s", "Wand in " + Z(met()) + " Metern", s);
+      c.strokeStyle = WS(.3); c.lineWidth = 2; c.beginPath(); c.moveTo(0, b); c.lineTo(s.w, b); c.stroke(); mensch(hx, b, m * .24, d < .25 || (d > z && d < z + .35) ? C(1) : WS(.8)); kasten(wx, top + 8, 20, b - top - 8, 4); c.fillStyle = WS(.55); c.fill(); for (let i = 0; i < 9; i++) { c.fillStyle = "rgba(10,13,20,.45)"; c.fillRect(wx + (i % 2 ? 0 : 10), top + 8 + (b - top - 8) * i / 9, 10, 2); } text("‹ ›", wx + 10, top + (b - top) / 2, 30, C(1), "center", 800);
+      if (d >= 0 && d < z) { const hin = d < z / 2, x = hin ? hx + (w0 - hx) * d / (z / 2) : w0 - (w0 - hx) * (d - z / 2) / (z / 2); for (let k = 0; k < 3; k++) { c.beginPath(); const r = m * (.12 + k * .035); hin ? c.arc(x - r, y, r, -.8, .8) : c.arc(x + r, y, r, Math.PI - .8, Math.PI + .8); (hin ? C : WS); c.strokeStyle = (hin ? C : WS)(.95 - k * .28); c.lineWidth = 5 - k; c.stroke(); } } } }; },
+  rennen() { const B = [["Luft", 343, 9], ["Wasser", 1480, 24], ["Stahl", 5100, 48]]; let t0 = -1, da = []; const go = w => { t0 = jetzt() + w; da = []; }; return {
+    ab() { if (!offen()) go(.35); }, antwort() { go(.9); },
+    male(t, s) { const fz = Math.max(14, Math.min(24, s.h * .06)), l = fz * 4.2, r = s.w - 4, zh = (s.h - fz * 2) / 3, d = t0 > 0 ? t - t0 : -1; text("1 Kilometer in Echtzeit", (l + r) / 2, fz * .6, fz * .85, WS(.6));
+      B.forEach(([n, v, p], i) => { const y = fz * 1.9 + zh * (i + .45), h = Math.min(74, zh * .66), z = 1000 / v, q = grenze(d / z), x = l + h / 2 + q * (r - l - h); kasten(l, y - h / 2, r - l, h, h / 2); c.fillStyle = WS(.06); c.fill(); c.strokeStyle = WS(.16); c.lineWidth = 1.5; c.stroke(); c.fillStyle = C(.5); for (let k = 0; k < p; k++) c.fillRect(l + 16 + (k * 73 % 100) / 100 * (r - l - 36), y - h * .32 + (k * 41 % 100) / 100 * h * .6, 3, 3);
+        text(n, l - 12, y, fz, WS(.95), "right"); if (d > 0 && q < 1) { const g = c.createLinearGradient(l, 0, x, 0); g.addColorStop(0, C(0)); g.addColorStop(1, C(.7)); c.fillStyle = g; kasten(l + 4, y - h * .16, Math.max(4, x - l - 4), h * .32, h * .16); c.fill(); } punkt(x, y, h * .22, q >= 1 && d > 0 ? GR : C);
+        if (d >= z) { if (!da[i]) { da[i] = 1; note([523.25, 659.25, 783.99][i], .7, .25, { hall: .4 }); } text(Z(z, 1) + " s", x - h * .55, y, fz * 1.15, WS(1), "right", 800); } }); } }; },
+  wal() { let v = null, sp = [], t0 = 0, an = null, x0 = .5, y0 = .5, mal = -9; const hz = y => 120 * Math.pow(6.5, 1 - y), form = (x, y, g, r) => { c.save(); c.translate(x, y); if (r) c.scale(-1, 1); c.beginPath(); c.moveTo(-g, g * .04); c.bezierCurveTo(-g * .95, -g * .3, -g * .2, -g * .4, g * .4, -g * .1); c.bezierCurveTo(g * .6, 0, g * .76, -g * .02, g * .9, -g * .27); c.bezierCurveTo(g * 1.03, -g * .13, g * 1, 0, g * .87, g * .05); c.bezierCurveTo(g * 1.02, g * .1, g * 1.05, g * .22, g * .96, g * .32); c.bezierCurveTo(g * .8, g * .13, g * .6, g * .15, g * .42, g * .17); c.bezierCurveTo(-g * .1, g * .36, -g * .85, g * .34, -g, g * .04); c.closePath(); }; return {
+    ab(x, y, s) { v = stimme({ typ: "sine", hall: 1.2 }); sp = []; t0 = jetzt(); an = null; this.zieh(x, y, s); },
+    zieh(x, y, s) { x0 = grenze(x / s.w); y0 = grenze(y / s.h); if (v) v.setze(hz(y0), .34, .08); const d = jetzt() - t0; if (d < 6 && (!sp.length || d > sp[sp.length - 1][0] + .02)) sp.push([d, y0]); },
+    auf() { if (v) v.weg(.2); v = null; if (!ac || !sp.length) return; const d = Math.max(.5, jetzt() - t0), t = ac.currentTime + 1.2, o = ac.createOscillator(), g = ac.createGain(); sp.push([Math.min(6, d) + .01, sp[sp.length - 1][1]]); o.type = "sine"; o.frequency.setValueAtTime(hz(sp[0][1]) * .67, t); sp.forEach(([q, y]) => o.frequency.linearRampToValueAtTime(hz(y) * .67, t + q + .01)); const e = Math.min(6, d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + .15); g.gain.setValueAtTime(.22, t + e); g.gain.linearRampToValueAtTime(0, t + e + .4); o.connect(g); g.connect(seite); halle(g, .9); o.start(t); o.stop(t + e + .6); an = [jetzt() + 1.2, e]; },
+    male(t, s) { const m = Math.min(s.w, s.h), gx = s.w * .4, gy = s.h * .66 + Math.sin(t * .8) * 8, g = m * .36, fx = s.w * .8, fy = s.h * .2 + Math.sin(t * .7 + 2) * 6, ich = !!v, er = an && t > an[0] && t < an[0] + an[1] + .3; for (let i = 0; i < 26; i++) { kreis((i * 67 % 100) / 100 * s.w, s.h - ((i * 29 % 100) / 100 * s.h + t * (8 + i % 5 * 4)) % s.h, 1 + i % 3); c.fillStyle = WS(.16); c.fill(); }
+      const wellen = (x, y, gr, f) => { for (let k = 0; k < 5; k++) { const r = (t * .8 + k / 5) % 1; kreis(x, y, gr * (.3 + r * 3)); c.strokeStyle = f((1 - r) * .7); c.lineWidth = 3; c.stroke(); } }; if (ich) wellen(gx - g * .8, gy, g * .5, C); if (er) wellen(fx + g * .3, fy, g * .4, WS);
+      form(gx, gy, g); const k = c.createLinearGradient(0, -g * .4, 0, g * .4); k.addColorStop(0, C(.95)); k.addColorStop(1, C(.35)); c.fillStyle = k; c.fill(); kreis(-g * .62, g * .02, g * .035); c.fillStyle = "#0a0d14"; c.fill(); c.restore(); form(fx, fy, g * .42, 1); c.fillStyle = er ? WS(.95) : C(.4); c.fill(); c.restore();
+      if (ich) punkt(x0 * s.w, y0 * s.h, 12, WS); if (er) text("Ein anderer Wal antwortet", s.w / 2, s.h * .4, Math.max(14, m * .045), WS(.9)); } }; },
+  raum() { const R = [["Zimmer", .5, .62], ["Konzertsaal", 2, .82], ["Kirche", 5, 1]], f = []; let t0 = -99, a = -1; return {
+    ab(x, y, s) { a = Math.floor(grenze(x / s.w, 0, .999) * 3); t0 = jetzt(); neueSeite(); if (ac) { if (!f[a]) { f[a] = ac.createConvolver(); f[a].buffer = raumklang(R[a][1], 2.2); } const g = ac.createGain(); g.gain.value = [.35, .6, .8][a]; f[a].disconnect(); f[a].connect(g); g.connect(seite); } klatsch({ raum: f[a] }); },
+    male(t, s) { const w = s.w / 3, b = s.h * .82, fz = Math.max(13, Math.min(20, s.w * .037)); R.forEach(([n, z, g], i) => { const h = (s.h * .76) * g, x = w * i + w * .1, br = w * .8, an = a === i ? Math.max(0, 1 - (t - t0) / z) : 0, o = b - h; c.beginPath(); c.moveTo(x, b); if (i === 0) { c.lineTo(x, o + h * .2); c.lineTo(x + br / 2, o); c.lineTo(x + br, o + h * .2); } else if (i === 1) { c.lineTo(x, o + h * .14); c.quadraticCurveTo(x + br / 2, o - h * .08, x + br, o + h * .14); } else { c.lineTo(x, o + h * .4); c.quadraticCurveTo(x, o + h * .1, x + br / 2, o); c.quadraticCurveTo(x + br, o + h * .1, x + br, o + h * .4); } c.lineTo(x + br, b); c.closePath(); c.fillStyle = C(.08 + an * .5); c.fill(); glut(C, 2.5, .6 + an * .4); c.save(); c.clip(); if (an > 0) for (let k = 0; k < 6; k++) { const r = ((t - t0) * 1.4 + k / 6) % 1; kreis(x + br / 2, b - h * .2, r * h); c.strokeStyle = WS((1 - r) * an * .8); c.lineWidth = 3; c.stroke(); } c.restore(); mensch(x + br / 2, b, s.h * .1, WS(.85)); text(n, x + br / 2, b + fz * 1.4, fz, WS(.95)); text(Z(z, z < 1 ? 1 : 0) + " s Nachhall", x + br / 2, b + fz * 2.7, fz * .82, an > 0 ? C(1) : WS(.6)); }); } }; },
+  zweiwellen() { let a = -1, t0 = -9; return {
+    ab(x, y, s) { a = y < s.h / 2 ? 0 : 1; t0 = jetzt(); neueSeite(); note([660, 198][a], 1.7, .42, { steht: 1, an: .03 }); if (a) note(396, 1.7, .1, { steht: 1, an: .03 }); },
+    male(t, s) { [[5, .27, WS], [1.5, .73, C]].forEach(([n, y, f], k) => { const an = a === k ? grenze(1.7 - (t - t0)) : 0, h = s.h * .17 * (1 + an * .2); kasten(0, s.h * (y - .23), s.w, s.h * .46, 26); c.fillStyle = f(.05 + an * .1); c.fill(); c.strokeStyle = f(.14 + an * .5); c.lineWidth = 2; c.stroke(); linie(x => s.h * y + Math.sin(x / s.w * PI2 * n - t * (2 + an * 9)) * h, 24, s.w - 24, 4); glut(f, 6, .75 + an * .25); }); } }; },
+  tonhoehe() { let q = .42, v = null, n = 0; const hz = () => 80 * Math.pow(25, q); return {
+    ab(x, y, s) { v = stimme(); this.zieh(x, y, s); }, zieh(x, y, s) { q = grenze(x / s.w); if (v) v.setze(hz(), .3); }, auf() { if (v) v.weg(); v = null; },
+    male(t, s, dt) { const o = wert(Z(hz()), "Schwingungen pro Sekunde (Hertz)", s), m = (o + s.h * .82) / 2, z = 1.2 + 15 * q * q; n += dt * (2 + q * 9) * (v ? 1.6 : .6); linie(x => m + Math.sin(x / s.w * PI2 * z - n) * (s.h * .82 - o) * (v ? .4 : .26), 0, s.w, 2.5); glut(C, 5); const y = s.h * .92; kasten(0, y - 5, s.w, 10, 5); c.fillStyle = WS(.14); c.fill(); kasten(0, y - 5, q * s.w, 10, 5); c.fillStyle = C(1); c.fill(); punkt(grenze(q * s.w, 14, s.w - 14), y, 16, WS); const fz = Math.max(13, s.w * .032); text("tief", 0, y - 28, fz, WS(.6), "left"); text("hoch", s.w, y - 28, fz, WS(.6), "right"); } }; },
+  tasten() { const T = [["C", 261.63], ["D", 293.66], ["E", 329.63], ["F", 349.23], ["G", 392], ["A", 440], ["H", 493.88], ["C", 523.25]]; let a = -1, t0 = -9; const nimm = (x, s) => { const i = Math.floor(grenze(x / s.w, 0, .999) * 8); if (i === a) return; a = i; t0 = jetzt(); note(T[i][1], 1.6, .4, { hall: .3 }); }; return {
+    ab(x, y, s) { a = -1; nimm(x, s); }, zieh(x, y, s) { nimm(x, s); }, auf() { },
+    male(t, s) { const i = a < 0 ? 5 : a, an = Math.exp(-(t - t0) * 1.6), o = wert(Z(T[i][1]) + " Hertz", "schwingt " + Z(T[i][1]) + "-mal pro Sekunde", s), k = s.h * .5; linie(x => (o + k) / 2 + Math.sin(x / s.w * PI2 * T[i][1] / 45 - t * 9) * (k - o) * .36 * (a < 0 ? .4 : .2 + an), 0, s.w, 2.5); glut(C, 4); const w = s.w / 8; T.forEach(([n], j) => { const h = s.h - k - 14, d = a === j ? an * 7 : 0; kasten(j * w + 3, k + 14 + d, w - 6, h - d, 11); c.fillStyle = a === j && an > .03 ? C(1) : "#eef1f7"; c.fill(); text(n, j * w + w / 2, s.h - 26, Math.min(24, w * .4), "#141a26", "center", 800); }); [0, 1, 3, 4, 5].forEach(j => { kasten((j + 1) * w - w * .28, k + 14, w * .56, (s.h - k) * .52, 7); c.fillStyle = "#0c1019"; c.fill(); }); } }; },
+  glas() { let q = .1, v = null, e = 0, w = 0, k = -99; const f0 = 560 + Math.random() * 260, hz = () => 300 + 700 * q, sch = Array.from({ length: 34 }, () => [Math.random() - .5, Math.random(), Math.random() * PI2, 5 + Math.random() * 17]); return {
+    ab(x, y, s) { if (jetzt() - k < 3.6) return; v = stimme({ typ: "sine" }); this.zieh(x, y, s); }, zieh(x, y, s) { q = grenze(x / s.w); if (v) v.setze(hz(), .3); }, auf() { if (v) v.weg(); v = null; },
+    male(t, s, dt) { const r = 1 / (1 + Math.pow((hz() - f0) / 15, 2)), m = Math.min(s.w, s.h * .92), x = s.w / 2, d = t - k; w += ((v ? r : 0) - w) * Math.min(1, dt * 5); if (v && w > .55) e += dt * w; else e = Math.max(0, e - dt);
+      if (e > 1.3) { e = 0; k = t; if (v) v.weg(.02); v = null; rausch(.5, .7, { typ: "highpass", f: 3000, hall: .5 }); for (let i = 0; i < 14; i++) note(2200 + Math.random() * 4200, .3 + Math.random() * .7, .09, { typ: "sine", in: i * .03 + Math.random() * .05, hall: .5 }); }
+      const o = wert(Z(hz()) + " Hertz", d < 3.6 ? "Der richtige Ton, und sehr laut: Da kann ein Glas springen." : (w > .3 ? "Fast. Bleiben Sie dran!" : "Jedes Glas hat seinen eigenen Ton"), s), b = s.h * .84, h = b - o - 10, g = h * .27, wob = w * g * .13 * Math.sin(t * 70), yr = o + 14, yb = yr + h * .52;
+      if (d > 3.6) { c.beginPath(); c.moveTo(x - g + wob, yr); c.bezierCurveTo(x - g * 1.15 - wob, yr + h * .3, x - g * .7, yb, x, yb); c.bezierCurveTo(x + g * .7, yb, x + g * 1.15 + wob, yr + h * .3, x + g - wob, yr); c.fillStyle = C(.1 + w * .25); c.fill(); glut(w > .3 ? C : WS, 3.5, .8); c.beginPath(); c.ellipse(x, yr, g - wob, g * .13, 0, 0, PI2); glut(w > .3 ? C : WS, 2.5, .7); c.beginPath(); c.moveTo(x, yb); c.lineTo(x, b); c.moveTo(x - g * .75, b); c.lineTo(x + g * .75, b); glut(WS, 4, .8); if (w > .12) for (let i = 1; i < 4; i++) for (const n of [-1, 1]) { c.beginPath(); c.arc(x, yr + h * .22, g * (1.15 + i * .24), n < 0 ? Math.PI - .5 : -.5, n < 0 ? Math.PI + .5 : .5); c.strokeStyle = C(w * (1 - i * .25)); c.lineWidth = 3; c.stroke(); } }
+      else sch.forEach(([vx, vy, dr, gr]) => { const px = x + vx * g * 1.6 + vx * d * m * .75, py = Math.min(b, yr + h * .25 - vy * h * .5 * d + d * d * h * .8); c.save(); c.translate(px, py); c.rotate(dr + (py < b ? d * 5 : 0)); c.beginPath(); c.moveTo(-gr, 0); c.lineTo(gr * .6, -gr * .6); c.lineTo(gr * .5, gr * .7); c.closePath(); c.fillStyle = C(grenze(1.6 - d * .5)); c.fill(); c.restore(); });
+      const y = s.h * .94; kasten(0, y - 5, s.w, 10, 5); c.fillStyle = WS(.14); c.fill(); punkt(grenze(q * s.w, 14, s.w - 14), y, 16, v ? C : WS); } }; },
+  gehoer(f) { let q = f.auto ? .5 : .42, v = null, t0 = 0, best = 0, fertig = false; const hz = () => f.auto ? 2000 * Math.pow(10, q) : 20 * Math.pow(1000, q), G = [["Kinder", 20000], ["Eltern", 14000], ["Grosseltern", 9000]]; return {
+    ab(x, y, s) { if (f.auto && fertig) return; v = stimme({ typ: "sine" }); t0 = jetzt(); if (f.auto) q = 0; else this.zieh(x, y, s); }, zieh(x, y, s) { if (f.auto) return; q = grenze(1 - y / s.h); if (v) v.setze(hz(), q > .3 ? .16 : .5); }, auf() { if (v) { v.weg(); if (f.auto) best = hz(); } v = null; }, antwort() { fertig = true; t0 = jetzt(); if (v) v.weg(); v = null; },
+    male(t, s) { const fz = Math.max(13, Math.min(20, s.h * .045)); if (fertig) { text("Hört Töne bis etwa", s.w / 2, fz, fz, WS(.65)); G.forEach(([n, h], i) => { const z = (s.h - fz * 2.4) / 3, y = fz * 2.4 + z * (i + .5), l = fz * 6, br = (s.w - l) * h / 20000 * grenze((t - t0 - .3 - i * .25) * 1.6), hh = Math.min(62, z * .62); text(n, l - 12, y, fz * 1.05, WS(.95), "right"); kasten(l, y - hh / 2, Math.max(br, 2), hh, 12); c.fillStyle = i ? C(.45) : C(1); c.fill(); if (br > 130) text(Z(h) + " Hertz", l + br - 14, y, fz * 1.05, i ? WS(.95) : "#141a26", "right", 800); }); return; }
+      if (f.auto && v) { q = grenze((t - t0) / 10); v.setze(hz(), .17); }
+      const o = wert(Z(Math.round(hz() / (hz() > 1000 ? 100 : 1)) * (hz() > 1000 ? 100 : 1)) + " Hertz", f.auto ? (v ? "Hand hoch, solange Sie den Ton hören!" : (best ? "Losgelassen bei " + Z(Math.round(best / 100) * 100) + " Hertz" : "Der Ton wird immer höher")) : (hz() < 120 ? "tiefer Bass" : hz() < 400 ? "Sprechstimme" : hz() < 2500 ? "Melodie" : hz() < 8000 ? "Vogelgesang" : hz() < 15000 ? "Zischen, Grillen" : "sehr hoch, für viele nicht mehr hörbar"), s);
+      if (f.auto) { const b = s.h * .95, k = x => b - (b - o - 14) * Math.pow(x / s.w, 1.5); linie(k, 0, s.w, 6); c.strokeStyle = WS(.2); c.lineWidth = 4; c.stroke(); if (q > .004) { linie(k, 0, Math.max(6, q * s.w), 6); glut(C, 6); } punkt(q * s.w, k(q * s.w), 15 + (v ? Math.sin(t * 20) * 3 : 0), v ? C : WS); }
+      else { const x = s.w / 2, h = s.h - o - 16; for (let i = 0; i < 26; i++) { const k = i / 25, an = k <= q, br = s.w * (.1 + .3 * (1 - k) + (v && an ? Math.sin(t * 14 + i) * .02 : 0)); kasten(x - br, s.h - 8 - k * h - h / 60, br * 2, h / 32, 5); c.fillStyle = an ? C(.35 + .65 * k) : WS(.08); c.fill(); } punkt(x, s.h - 8 - q * h, 15, WS); } } }; },
+  laut() { let q = .4, v = null; return {
+    ab(x, y, s) { v = stimme(); this.zieh(x, y, s); }, zieh(x, y, s) { q = grenze(1.06 - y / s.h * 1.15); if (v) v.setze(294, .5 * q * q); }, auf() { if (v) v.weg(); v = null; },
+    male(t, s) { const m = s.h / 2, h = s.h * .43 * Math.max(.02, q); linie(x => m + Math.sin(x / s.w * PI2 * 3 - t * 7) * h, 0, s.w, 4); glut(C, 4 + q * 5); c.setLineDash([5, 9]); c.strokeStyle = WS(.3); c.lineWidth = 2; for (const n of [-1, 1]) { c.beginPath(); c.moveTo(0, m + n * h); c.lineTo(s.w, m + n * h); c.stroke(); } c.setLineDash([]); punkt(s.w * .5, m - h, 15, WS); const fz = Math.max(15, s.w * .042); text(q < .2 ? "leise" : q < .65 ? "mittel" : "laut", s.w, m - h + (h > 60 ? 24 : -24), fz, WS(.95), "right", 800); } }; },
+  vokale() { const V = [["A", 730, 1150, 2500, .62, .62], ["E", 400, 2150, 2700, .8, .26], ["I", 280, 2300, 3000, .92, .12], ["O", 430, 800, 2500, .38, .42], ["U", 310, 700, 2300, .22, .2]]; let a = 0, t0 = -9, w = .6, h = .3; return {
+    ab(x, y, s) { a = Math.floor(grenze(x / s.w, 0, .999) * 5); t0 = jetzt(); neueSeite(); if (!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(), v = ac.createOscillator(), vg = ac.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(118, t); o.frequency.linearRampToValueAtTime(140, t + .25); o.frequency.linearRampToValueAtTime(112, t + 1); v.frequency.value = 5.2; vg.gain.value = 2.2; v.connect(vg); vg.connect(o.frequency); [[V[a][1], 1, 6], [V[a][2], .5, 11], [V[a][3], .22, 14]].forEach(([f, l, q]) => { const b = ac.createBiquadFilter(), k = ac.createGain(); b.type = "bandpass"; b.frequency.value = f; b.Q.value = q; k.gain.value = l * 2.6; o.connect(b); b.connect(k); k.connect(g); }); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.8, t + .05); g.gain.setValueAtTime(.8, t + .75); g.gain.linearRampToValueAtTime(0, t + 1.05); g.connect(seite); halle(g, .12); o.start(t); v.start(t); o.stop(t + 1.1); v.stop(t + 1.1); },
+    male(t, s, dt) { const an = grenze((1.05 - (t - t0)) * 6), m = Math.min(s.w, s.h * .72), x = s.w / 2, y = s.h * .36; w += (V[a][4] - w) * Math.min(1, dt * 12); h += ((an ? V[a][5] : .05) - h) * Math.min(1, dt * 12); if (an) for (let k = 0; k < 5; k++) { const r = (t * 1.1 + k / 5) % 1; c.beginPath(); c.ellipse(x, y, m * (.3 + r * .5), m * (.2 + r * .42), 0, 0, PI2); c.strokeStyle = C((1 - r) * .5); c.lineWidth = 3; c.stroke(); } const bw = m * .4 * (.45 + w * .6), bh = m * .3 * (h + .03 * an * Math.sin(t * 60)); c.beginPath(); c.ellipse(x, y, bw, bh, 0, 0, PI2); c.fillStyle = "#1a0d16"; c.fill(); glut(C, m * .035); if (h > .1) { kasten(x - bw * .6, y - bh * .86, bw * 1.2, bh * .3, 6); c.fillStyle = WS(.9); c.fill(); } const z = s.w / 5, r = Math.min(z * .4, s.h * .1); V.forEach(([n], i) => { const cx = z * (i + .5), cy = s.h * .86; kreis(cx, cy, r); c.fillStyle = a === i && an ? C(1) : WS(.12); c.fill(); c.strokeStyle = C(.6); c.lineWidth = 2; c.stroke(); text(n, cx, cy + 1, r * 1.05, a === i && an ? "#141a26" : WS(1), "center", 800); }); } }; },
+  geigen() { let a = -1, t0 = -9, fertig = false; return {
+    antwort() { fertig = true; }, ab(x, y, s) { a = x < s.w / 2 ? 0 : 1; t0 = jetzt(); neueSeite(); if (!ac) return; const t = ac.currentTime, n = a ? 10 : 1; for (let i = 0; i < n; i++) { const o = ac.createOscillator(), b = ac.createBiquadFilter(), g = ac.createGain(), v = ac.createOscillator(), vg = ac.createGain(), p = ac.createStereoPanner ? ac.createStereoPanner() : null, e = t + (a ? Math.random() * .07 : 0); o.type = "sawtooth"; o.frequency.value = 440; o.detune.value = a ? (Math.random() - .5) * 26 : 0; v.frequency.value = 5 + Math.random() * 1.2; vg.gain.value = 4; v.connect(vg); vg.connect(o.frequency); b.type = "lowpass"; b.frequency.value = 2900; g.gain.setValueAtTime(0, e); g.gain.linearRampToValueAtTime(.075, e + .16); g.gain.setValueAtTime(.075, e + 1.35); g.gain.linearRampToValueAtTime(0, e + 1.8); o.connect(b); b.connect(g); if (p) { p.pan.value = a ? (i / 9 - .5) * 1.3 : 0; g.connect(p); p.connect(seite); halle(p, .4); } else g.connect(seite); o.start(e); v.start(e); o.stop(e + 1.9); v.stop(e + 1.9); } },
+    male(t, s) { const an = grenze(1.75 - (t - t0)), fz = Math.max(14, Math.min(22, s.h * .07)); ["1 Geige", "10 Geigen"].forEach((n, i) => { const w = s.w / 2 - 8, x = i * (s.w / 2 + 8), e = a === i ? an : 0; kasten(x, 0, w, s.h, 26); c.fillStyle = C(.06 + e * .14); c.fill(); c.strokeStyle = C(.25 + e * .6); c.lineWidth = 2; c.stroke(); const m = i ? 10 : 1, o = fz * 2.6, h = s.h - o - fz * (fertig ? 2.6 : 1); for (let k = 0; k < m; k++) { const lx = x + w * (i ? (k + 1) / 11 : .5); c.beginPath(); for (let y = 0; y <= h; y += 6) { const q = y / h; c.lineTo(lx + Math.sin(q * Math.PI * 2) * Math.sin(t * 55 + k * 1.7) * e * (i ? 7 : 11), o + y); } glut(C, i ? 2.4 : 3.6, .6 + e * .4); } text(n, x + w / 2, fz * 1.4, fz, WS(1), "center", 800); if (fertig) text(i ? "+10 Dezibel" : "0 Dezibel mehr", x + w / 2, s.h - fz * 1.1, fz * .85, i ? C(1) : WS(.6)); }); } }; },
+  dezibel() { const D = [[0, "Hörschwelle"], [30, "Flüstern"], [60, "Gespräch"], [75, "Staubsauger"], [100, "Konzert"], [120, "tut den Ohren weh"]]; let q = .5, r = null; return {
+    ab(x, y, s) { if (ac) { const n = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = rauschP; n.loop = true; b.type = "lowpass"; b.frequency.value = 1000; g.gain.value = 0; n.connect(b); b.connect(g); g.connect(seite); n.start(); r = [n, g]; } this.zieh(x, y, s); }, zieh(x, y, s) { q = grenze(1.05 - y / s.h * 1.1); if (r) r[1].gain.setTargetAtTime(.003 * Math.pow(160, q), ac.currentTime, .04); }, auf() { if (r) { r[1].gain.setTargetAtTime(0, ac.currentTime, .05); r[0].stop(ac.currentTime + .4); } r = null; },
+    male(t, s) { const db = q * 120, x = s.w * (hoch ? .19 : .3), b = Math.min(120, s.w * .22), n = 30, h = s.h / n, fz = Math.min(21, s.h * .045, s.w * .042), i = D.reduce((a, d, k) => Math.abs(d[0] - db) < Math.abs(D[a][0] - db) ? k : a, 0); for (let k = 0; k < n; k++) { const e = (k + .5) / n; kasten(x - b / 2, s.h - (k + 1) * h + 2, b, h - 4, 4); c.fillStyle = e <= q ? (e > .7 ? RO(1) : C(.45 + e * .7)) : WS(.08); c.fill(); } D.forEach(([d, n2], k) => { const y = grenze(s.h * (1 - d / 120), fz, s.h - fz); text(d + " dB", x + b * .75, y, fz, k === i ? WS(1) : WS(.4), "left", 800); text(n2, x + b * .75 + fz * 4.2, y, fz, k === i ? WS(1) : WS(.4), "left", 600); }); punkt(x, s.h * (1 - q), 16, WS); } }; },
+  stereo() { let x0 = .78, y0 = .3, an = false, lz = 0; return {
+    ab(x, y, s) { an = true; this.zieh(x, y, s); }, zieh(x, y, s) { x0 = grenze(x / s.w); y0 = grenze(y / s.h); }, auf() { an = false; },
+    male(t, s) { const m = Math.min(s.w, s.h), hx = s.w / 2, hy = s.h * .55, k = m * .15, px = x0 * s.w, py = y0 * s.h, pan = grenze((px - hx) / (s.w * .42), -1, 1), nah = grenze(1.25 - Math.hypot(px - hx, py - hy) / (m * .75), .25, 1); if (an && t - lz > .3 && ac) { lz = t; const p = ac.createStereoPanner ? ac.createStereoPanner() : null, z = p || ac.createGain(); if (p) p.pan.value = pan; z.connect(seite); note([523.25, 659.25, 783.99, 659.25][Math.floor(t / .3) % 4], .4, .4 * nah, { ziel: z }); }
+      const L = grenze(.5 - pan * .5) * nah, R = grenze(.5 + pan * .5) * nah; for (const [e, n] of [[L, -1], [R, 1]]) for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(hx + n * k, hy, k * (.4 + i * .33), n < 0 ? Math.PI - .7 : -.7, n < 0 ? Math.PI + .7 : .7); c.strokeStyle = C(e * (1 - i * .22) * (an ? .75 + .25 * Math.sin(t * 20 - i) : .5)); c.lineWidth = 5; c.stroke(); }
+      kreis(hx, hy, k); c.fillStyle = "#dfe3ee"; c.fill(); c.beginPath(); c.moveTo(hx - k * .2, hy - k * .95); c.lineTo(hx, hy - k * 1.25); c.lineTo(hx + k * .2, hy - k * .95); c.fill(); for (const n of [-1, 1]) { c.beginPath(); c.ellipse(hx + n * k, hy, k * .2, k * .33, 0, 0, PI2); c.fill(); } for (let i = 0; i < 3; i++) { const r = (t * .9 + i / 3) % 1; kreis(px, py, 16 + r * m * .16); c.strokeStyle = C((1 - r) * (an ? .8 : .35)); c.lineWidth = 3; c.stroke(); } punkt(px, py, 17, C); const fz = Math.max(14, m * .04); text("links", 0, hy, fz, WS(.3 + L * .7), "left"); text("rechts", s.w, hy, fz, WS(.3 + R * .7), "right"); } }; },
+  pfeifen(f) { let x0 = f.nah ? .5 : .86, y0 = .5, st = f.nah ? .8 : 0, a = null, z = false; return {
+    ab(x, y, s) { if (ac && !a) a = [stimme({ typ: "sine" }), stimme({ typ: "sine" })]; z = true; this.zieh(x, y, s); }, zieh(x, y, s) { x0 = grenze(x / s.w, .36, .94); y0 = grenze(y / s.h, .14, .86); }, auf() { z = false; },
+    male(t, s, dt) { const m = Math.min(s.w, s.h), lx = s.w * .15, ly = s.h * .5, r = Math.min(s.w * .14, s.h * .34), mx = x0 * s.w, my = y0 * s.h, d = Math.hypot(mx - lx, my - ly) / s.w, ziel = grenze((.54 - d) / .24); st += ((ziel > 0 ? ziel : 0) - st) * Math.min(1, dt * (ziel > st ? 1.6 : 5)); const l = a ? st : 0; if (a) { const h = 1150 + st * 90 + Math.sin(t * 7) * 6; a[0].setze(h, z || st > .02 ? Math.pow(st, 1.5) * .2 : 0); a[1].setze(h * 2.01, Math.pow(st, 2.4) * .06); }
+      if (st > .03) for (const [n, e] of [[0, 1], [.5, -1]]) { c.beginPath(); for (let q = 0; q <= 1.001; q += .02) { const px = lx + r + (mx - lx - r) * q, py = ly + (my - ly) * q + e * Math.sin(q * Math.PI) * s.h * .26 + Math.sin(q * 50 - t * 24 * e) * 9 * st * Math.sin(q * Math.PI); q ? c.lineTo(px, py) : c.moveTo(px, py); } glut(st > .6 ? RO : C, 3 + st * 4, st); }
+      box(lx, ly, r * (1 + st * .04 * Math.sin(t * 50)), l * Math.abs(Math.sin(t * 40)), st > .6 ? RO : C); const g = Math.min(m * .2, 88); c.save(); c.translate(mx, my); c.rotate(-Math.PI / 2 + Math.atan2(my - ly, mx - lx) * .6); kasten(-g * .15, g * .1, g * .3, g * .95, g * .1); c.fillStyle = "#cfd5e3"; c.fill(); kreis(0, 0, g * .3); c.fillStyle = "#8d96aa"; c.fill(); c.strokeStyle = "#5d6678"; c.lineWidth = 2; for (let i = -2; i < 3; i++) { c.beginPath(); c.moveTo(-g * .27, i * g * .1); c.lineTo(g * .27, i * g * .1); c.stroke(); } c.restore(); const fz = Math.max(14, m * .05); if (st > .6 && a) text("Es pfeift!", s.w * .62, fz, fz * 1.2, RO(1), "center", 800); else if (f.nah && a && st < .04) text("Ruhe.", s.w * .62, fz, fz * 1.2, GR(1), "center", 800); } }; },
+  mikro() { let t0 = -9, st = 0; const sp = new Float32Array(240); let i = 0; return {
+    ab(x, y) { t0 = jetzt(); note(190, .16, .9, { typ: "sine", nach: 70 }); rausch(.05, .5, { f: 700 + Math.random() * 900, q: 1.4 }); }, zieh() { if (jetzt() - t0 > .09) { t0 = jetzt(); rausch(.07, .3, { f: 2600, q: .6 }); } },
+    male(t, s, dt) { const m = Math.min(s.w, s.h), x = s.w / 2, y = s.h * .3, g = m * .24, an = Math.exp(-(t - t0) * 9); st = Math.max(laut * 1.6, st - dt * 3); sp[i % 240] = grenze(st * 1.4) * (i % 2 ? 1 : -1) * (.5 + Math.random() * .5); i++;
+      for (let k = 0; k < 3; k++) { const r = grenze((t - t0) * 2.4 - k * .15); if (r > 0 && r < 1) { kreis(x, y, g * (.7 + r * 1.5)); c.strokeStyle = C(1 - r); c.lineWidth = 4; c.stroke(); } } c.save(); c.translate(x, y + an * 7); kasten(-g * .2, g * .5, g * .4, g * .95, g * .12); c.fillStyle = "#cfd5e3"; c.fill(); kreis(0, 0, g * .62); c.fillStyle = "#79839a"; c.fill(); c.save(); kreis(0, 0, g * .62); c.clip(); c.strokeStyle = an > .1 ? C(1) : "#4d566a"; c.lineWidth = 2.5; for (let k = -5; k < 6; k++) { c.beginPath(); c.moveTo(-g, k * g * .13); c.lineTo(g, k * g * .13); c.moveTo(k * g * .13, -g); c.lineTo(k * g * .13, g); c.stroke(); } c.restore(); kasten(-g * .66, g * .4, g * 1.32, g * .17, 7); c.fillStyle = "#e6eaf4"; c.fill(); c.restore();
+      const o = s.h * .7, h = s.h * .28; kasten(0, o, s.w, h, 18); c.fillStyle = "#070a10"; c.fill(); c.strokeStyle = C(.35); c.lineWidth = 2; c.stroke(); c.beginPath(); for (let k = 0; k < 240; k++) { const v = sp[(i + k) % 240], px = 14 + k / 239 * (s.w - 28); k ? c.lineTo(px, o + h / 2 + v * h * .46) : c.moveTo(px, o + h / 2); } glut(C, 2.4); text("elektrisches Signal", 18, o + 17, Math.max(12, m * .028), WS(.55), "left"); } }; },
+  membran() { let p = 0, v = 0, r = []; return {
+    ab() { v = 30; r.push(jetzt()); if (r.length > 5) r.shift(); note(170, .5, 1, { typ: "sine", nach: 46, wie: .4 }); note(92, .5, .25, { typ: "triangle", nach: 46 }); rausch(.02, .3, { f: 1800 }); },
+    male(t, s, dt) { for (let k = 0; k < 4; k++) { v += (-p * 1500 - v * 9) * dt / 4; p += v * dt / 4; } const m = Math.min(s.w, s.h), x = s.w / 2, y = s.h / 2, g = m * .42; r = r.filter(a => t - a < 1.4); r.forEach(a => { for (let k = 0; k < 4; k++) { const q = (t - a) * 1.1 - k * .07; if (q > 0 && q < 1) { kreis(x, y, g * (1 + q * .9)); c.strokeStyle = C((1 - q) * .7); c.lineWidth = 6 - k; c.stroke(); } } }); box(x, y, g, p * 6); for (let i = 0; i < 8; i++) { const w = i / 8 * PI2 + .39; kreis(x + Math.cos(w) * g * .92, y + Math.sin(w) * g * .92, g * .025); c.fillStyle = WS(.6); c.fill(); } } }; },
+  dreiboxen() { const B = [[.13, .085, 2600, "sine"], [.36, .145, 440, 0], [.755, .24, 98, "triangle"]], a = [-9, -9, -9]; let fertig = false; return {
+    antwort(g) { fertig = true; }, ab(x, y, s) { if (offen()) return; const i = x < s.w * .24 ? 0 : (x < s.w * .51 ? 1 : 2); a[i] = jetzt(); neueSeite(); if (i === 2) { note(98, 1.5, .75, { typ: "triangle", steht: 1, an: .03 }); note(49, 1.5, .5, { typ: "sine", steht: 1, an: .03 }); } else note(B[i][2], 1.1, i ? .4 : .2, { typ: B[i][3] || undefined, steht: 1, an: .02 }); },
+    male(t, s) { const m = Math.min(s.w, s.h * 2.1), y = s.h * .47; B.forEach(([x, r, h], i) => { const e = grenze(1.2 - (t - a[i])), g = r * m; if (e) for (let k = 0; k < 3; k++) { const q = (t * [3, 1.8, 1][i] + k / 3) % 1; kreis(x * s.w, y, g * (1 + q * .55)); c.strokeStyle = C((1 - q) * e * .7); c.lineWidth = 3; c.stroke(); } box(x * s.w, y, g, e * Math.sin(t * [90, 50, 24][i])); }); if (fertig) { const fz = Math.max(13, Math.min(20, s.w * .035)); ["hoch", "mittel", "tief"].forEach((n, i) => text(n, B[i][0] * s.w, grenze(y + m * .24 + fz * 1.6, 0, s.h - fz * .5), fz, WS(.85))); } } }; },
+  bass() { let v = null, w = null, t0 = 0, e = 0; return {
+    ab() { v = stimme({ typ: "sine" }); w = stimme({ typ: "triangle" }); t0 = jetzt(); note(120, .5, .9, { typ: "sine", nach: 40 }); }, auf() { if (v) { v.weg(.12); w.weg(.12); } v = w = null; },
+    male(t, s, dt) { e += ((v ? 1 : 0) - e) * Math.min(1, dt * 6); const f = 44 + 14 * Math.sin((t - t0) * 1.3), m = Math.min(s.w, s.h), x = s.w / 2, y = s.h / 2, g = m * .44; if (v) { v.setze(f, .8); w.setze(f * 2, .2); } c.save(); c.translate((Math.random() - .5) * 11 * e, (Math.random() - .5) * 11 * e); for (let k = 0; k < 6; k++) { const q = (t * 1.5 + k / 6) % 1; kreis(x, y, g * (1 + q * .8)); c.strokeStyle = C((1 - q) * .6 * e); c.lineWidth = 8 * (1 - q) + 1; c.stroke(); } box(x, y, g, e * Math.sin(t * 44) * 1.4); c.restore(); if (v) text(Z(f) + " Hz", x, y, g * .155, "#141a26", "center", 800); } }; },
+  mischpult() { const N = ["Schlagzeug", "Bass", "Harmonie", "Melodie"], p = [.75, .75, .75, .75]; let m = null, a = 0; return {
+    ab(x, y, s) { if (ac && !m) { m = musik(); } a = Math.floor(grenze(x / s.w, 0, .999) * 4); this.zieh(x, y, s); }, zieh(x, y, s) { p[a] = grenze(1 - (y - s.h * .13) / (s.h * .7)); if (m) m.k[a].gain.setTargetAtTime(p[a] * p[a] * 1.45, ac.currentTime, .02); }, stop() { if (m) m.stop(); },
+    male(t, s) { const w = s.w / 4, fz = Math.max(12, Math.min(19, w * .16)), o = s.h * .13, h = s.h * .7, sch = m ? m.takt() : 0; N.forEach((n, i) => { const x = w * (i + .5), y = o + h * (1 - p[i]), l = m ? p[i] * (.45 + .55 * (i === 0 ? sch : Math.abs(Math.sin(t * (3 + i * 1.7) + i)))) : 0; kasten(w * i + 5, 0, w - 10, s.h, 18); c.fillStyle = WS(.05); c.fill(); text(n, x, o * .5, fz, WS(.95)); for (let k = 0; k < 16; k++) { kasten(x + w * .24, o + h - (k + 1) * h / 16 + 2, w * .1, h / 16 - 4, 2); c.fillStyle = k / 16 < l ? (k > 12 ? RO(1) : C(1)) : WS(.08); c.fill(); } kasten(x - w * .1, o, 8, h, 4); c.fillStyle = "#05070c"; c.fill(); kasten(x - w * .1, y, 8, o + h - y, 4); c.fillStyle = C(.8); c.fill(); kasten(x - w * .1 + 4 - w * .19, y - 17, w * .38, 34, 9); c.fillStyle = "#e9edf6"; c.fill(); c.fillStyle = "#141a26"; c.fillRect(x - w * .1 + 4 - w * .13, y - 1.5, w * .26, 3); text(Z(p[i] * 100), x, s.h - fz * 1.3, fz * 1.1, C(1), "center", 800); }); } }; },
+  digital() { let q = 1, r = null, tl = 0, letzte = 0; const rate = () => Math.round((700 * Math.pow(63, q)) / 100) * 100, M = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 698.46]; const spiele = () => { if (!ac) return; const n = Math.floor(ac.sampleRate * 2.4), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0), h = Math.max(1, ac.sampleRate / Math.min(44100, rate())); let w = 0, nx = 0; for (let i = 0; i < n; i++) { if (i >= nx) { const t = i / ac.sampleRate, k = Math.floor(t / .3) % 8, e = t % .3, f = M[k]; w = (Math.sin(PI2 * f * t) + .35 * Math.sin(PI2 * f * 2 * t) + .16 * Math.sin(PI2 * f * 4 * t)) * Math.exp(-e * 5) * Math.min(1, e * 200) * .32; nx += h; } d[i] = w; } const s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime; if (!tl) tl = t; s.buffer = b; s.loop = true; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .02); s.connect(g); g.connect(seite); s.start(t, (t - tl) % 2.4); if (r) { r[1].gain.setTargetAtTime(0, t, .008); r[0].stop(t + .06); } r = [s, g]; }; return {
+    ab(x, y, s) { this.zieh(x, y, s); spiele(); letzte = jetzt(); }, zieh(x, y, s) { q = grenze(x / s.w); if (jetzt() - letzte > .12) { letzte = jetzt(); spiele(); } }, auf() { spiele(); },
+    male(t, s) { const o = wert(rate() >= 44000 ? "44 100" : Z(rate()), rate() >= 44000 ? "Messwerte pro Sekunde, wie auf der CD" : "Messwerte pro Sekunde", s), b = s.h * .8, m = (o + b) / 2, a = (b - o) * .42, n = Math.round(6 + 90 * q * q), fn = x => m - (Math.sin(x / s.w * 9 + t * .7) * .7 + Math.sin(x / s.w * 23 + t) * .3) * a; for (let i = 0; i < n; i++) { const x = i / n * s.w, y = fn(x); kasten(x, Math.min(y, m), s.w / n - (n < 50 ? 2 : .5), Math.max(2, Math.abs(y - m)), 2); c.fillStyle = C(.55); c.fill(); } linie(fn, 0, s.w, 5); glut(WS, 2.5, .8); const y = s.h * .92; kasten(0, y - 5, s.w, 10, 5); c.fillStyle = WS(.14); c.fill(); kasten(0, y - 5, q * s.w, 10, 5); c.fillStyle = C(1); c.fill(); punkt(grenze(q * s.w, 14, s.w - 14), y, 16, WS); } }; },
+  konzert() { let m = null, x0 = .5; const L = ["#ff7ab8", "#8fa8ff", "#ffb842", "#3fd0e6", "#a58bff"]; return {
+    ab(x, y, s) { x0 = x / s.w; if (!ac) return; if (m) { m.stop(); m = null; } else m = musik(); }, zieh(x, y, s) { x0 = grenze(x / s.w); }, stop() { if (m) m.stop(); },
+    male(t, s) { const e = m ? m.takt() : 0, an = m ? 1 : .35, b = s.h * .8; for (let i = 0; i < 5; i++) { const x = s.w * (i + .5) / 5, w = (x0 - (i + .5) / 5) * .7 + Math.sin(t * (m ? 1.7 : .5) + i * 1.3) * .3, l = s.h * 1.05, br = .09 + e * .05, g = c.createLinearGradient(x, 0, x + Math.sin(w) * l, Math.cos(w) * l), f = L[i]; g.addColorStop(0, f + "cc"); g.addColorStop(1, f + "00"); c.beginPath(); c.moveTo(x, 6); c.lineTo(x + Math.sin(w - br) * l, 6 + Math.cos(w - br) * l); c.lineTo(x + Math.sin(w + br) * l, 6 + Math.cos(w + br) * l); c.closePath(); const ga = c.globalAlpha; c.globalAlpha = ga * an * (.45 + e * .5); c.fillStyle = g; c.fill(); c.globalAlpha = ga; kreis(x, 6, 9); c.fillStyle = f; c.fill(); }
+      for (let r = 0; r < 2; r++) for (let i = 0; i < 13; i++) { const g = s.h * (.15 + r * .04), x = (i + (r ? .5 : 0)) / 12.5 * s.w, y = b + r * s.h * .1 - (m ? e * 13 * (.6 + (i * 37 % 10) / 14) : 0); c.fillStyle = r ? "#05070b" : "#141a28"; kreis(x, y, g * .3); c.fill(); kasten(x - g * .42, y + g * .24, g * .84, g * 2, g * .3); c.fill(); if ((i + r) % 3 === 0) { c.strokeStyle = c.fillStyle; c.lineWidth = g * .2; c.lineCap = "round"; c.beginPath(); c.moveTo(x + g * .36, y + g * .6); c.lineTo(x + g * .55, y - g * .75); c.stroke(); } } } }; },
+  schutz() { let m = null, an = false; const setz = () => { if (m) m.raus.gain.setTargetAtTime(an ? .1 : 1, ac.currentTime, .04); }; return {
+    ab() { if (!ac) return; if (!m) m = musik(); else an = !an; setz(); }, stop() { if (m) m.stop(); },
+    male(t, s) { const g = Math.min(s.w, s.h) * .3, x = s.w * .5, y = s.h * .4, e = m ? m.takt() : .2; for (let k = 0; k < 5; k++) { const r = 1 - (t * .8 + k / 5) % 1; c.beginPath(); c.arc(x + g * .1, y, g * (1 + r * 1.1), Math.PI - .55, Math.PI + .55); c.strokeStyle = C((m ? 1 : .4) * (1 - r) * (.7 + e * .3)); c.lineWidth = an ? 2 : 6; c.stroke(); }
+      c.beginPath(); c.moveTo(x - g * .1, y + g * .95); c.bezierCurveTo(x - g * .55, y + g * .75, x - g * .1, y + g * .45, x - g * .4, y + g * .1); c.bezierCurveTo(x - g * .85, y - g * .75, x + g * .1, y - g * 1.15, x + g * .55, y - g * .75); c.bezierCurveTo(x + g * .95, y - g * .35, x + g * .75, y + g * .2, x + g * .45, y + g * .45); c.bezierCurveTo(x + g * .25, y + g * .65, x + g * .25, y + g * 1.05, x - g * .1, y + g * .95); c.closePath(); c.fillStyle = "#e8b48f"; c.fill(); c.beginPath(); c.arc(x + g * .15, y - g * .22, g * .4, Math.PI * .85, Math.PI * 1.95); c.strokeStyle = "#b9805c"; c.lineWidth = g * .09; c.lineCap = "round"; c.stroke(); kreis(x - g * .08, y + g * .12, g * .15); c.fillStyle = "#6d4330"; c.fill(); if (an) { kasten(x - g * .42, y - g * .02, g * .48, g * .28, g * .13); c.fillStyle = C(1); c.fill(); }
+      const w = Math.min(s.w, 470), bx = (s.w - w) / 2, by = s.h * .8, h = Math.min(64, s.h * .13), fz = Math.min(20, w * .042); kasten(bx, by, w, h, h / 2); c.fillStyle = WS(.08); c.fill(); kasten(bx + (an ? w / 2 : 0) + 4, by + 4, w / 2 - 8, h - 8, h / 2); c.fillStyle = m ? C(1) : WS(.2); c.fill(); text("ohne", bx + w * .25, by + h / 2, fz, an || !m ? WS(.9) : "#141a26", "center", 800); text("mit Gehörschutz", bx + w * .75, by + h / 2, fz, an ? "#141a26" : WS(.9), "center", 800); if (an) text("20 Dezibel leiser, die Musik bleibt", s.w / 2, by - fz * 1.3, fz * .95, WS(.8)); } }; },
+  pause() { const T = .21, N = [[0, 1, 0], [1, 1, 392], [2, 1, 392], [3, 1, 392], [4, 4, 311.13], [8, 1, 0], [9, 1, 349.23], [10, 1, 349.23], [11, 1, 349.23], [12, 5, 293.66]]; let t0 = -99; return {
+    ab() { t0 = jetzt() + .1; neueSeite(); N.forEach(([a, d, f]) => { if (f) for (const [k, v] of [[1, .3], [.5, .26], [.25, .2]]) note(f * k, d * T * (d > 1 ? 1.1 : .85), v, { typ: "sawtooth", in: .1 + a * T, an: .012, steht: 1, ziel: tp() }); }); function tp() { if (!ac) return; const b = ac.createBiquadFilter(); b.type = "lowpass"; b.frequency.value = 1500; b.connect(seite); halle(b, .35); return b; } },
+    male(t, s) { const q = (t - t0) / T, w = s.w / 17, h = s.h * .1, fz = Math.max(13, Math.min(19, s.w * .034)); text("Beethoven, 5. Sinfonie", s.w / 2, fz, fz, WS(.65)); for (let i = 0; i < 5; i++) { c.strokeStyle = WS(.13); c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, s.h * (.24 + i * .14)); c.lineTo(s.w, s.h * (.24 + i * .14)); c.stroke(); } N.forEach(([a, d, f]) => { const an = q >= a && q < a + d, y = f ? s.h * (.8 - (f - 260) / 135 * .55) : s.h * .5; kasten(a * w + 2, y - h / 2, d * w - 4, h, 9); if (f) { c.fillStyle = an ? WS(1) : C(.75); c.fill(); } else { c.setLineDash([5, 5]); c.strokeStyle = an ? WS(1) : C(.9); c.lineWidth = 2.5; c.stroke(); c.setLineDash([]); text("Pause", a ? a * w + w * .5 : 0, y + h, fz * .85, an ? WS(1) : C(1), a ? "center" : "left"); } }); if (q > -.5 && q < 17.5) { c.beginPath(); c.moveTo(q * w, s.h * .15); c.lineTo(q * w, s.h * .92); glut(WS, 2.5, .8); } } }; },
+  ueberall() { const G = [["Vogel", .22, .3, .19], ["Tropfen", .7, .42, .2], ["Veloglocke", .36, .76, .2]], a = [-9, -9, -9]; return {
+    ab(x, y, s) { let i = 0, b = 1e9; G.forEach(([, gx, gy], k) => { const d = Math.hypot(x - gx * s.w, y - gy * s.h); if (d < b) { b = d; i = k; } }); a[i] = jetzt(); if (i === 0) for (let k = 0; k < 6; k++) { const f = 2700 + Math.random() * 1100; note(f, .09, .22, { typ: "sine", nach: f * (k % 2 ? .72 : 1.4), in: k * .13, hall: .35 }); } if (i === 1) for (const [z, f] of [[0, 620], [.42, 780], [.95, 560]]) note(f, .12, .5, { typ: "sine", nach: f * 2.3, in: z, hall: .8 }); if (i === 2) for (const z of [0, .16, .5, .66]) for (const [f, v] of [[2093, .16], [3310, .1], [4960, .05]]) note(f, .8, v, { typ: "sine", in: z, an: .002, hall: .2 }); },
+    male(t, s) { const m = Math.min(s.w, s.h * 1.1); G.forEach(([n, gx, gy, r], i) => { const e = grenze(1.3 - (t - a[i])), x = gx * s.w + Math.sin(t * .8 + i * 2) * 7, y = gy * s.h + Math.cos(t * .7 + i) * 7, g = r * m * (1 + e * .07 * Math.sin(t * 40)); if (e) for (let k = 0; k < 4; k++) { const q = (t * 1.3 + k / 4) % 1; kreis(x, y, g * (1 + q * .8)); c.strokeStyle = C((1 - q) * e * .8); c.lineWidth = 4; c.stroke(); } kreis(x, y, g); c.fillStyle = C(.13 + e * .25); c.fill(); glut(C, 3, .7 + e * .3); c.save(); c.translate(x, y - g * .16); c.fillStyle = WS(.95); c.strokeStyle = WS(.95); c.lineWidth = g * .06; c.lineCap = c.lineJoin = "round"; const k = g * .4; if (i === 0) { c.beginPath(); c.moveTo(-k, k * .15); c.quadraticCurveTo(-k * .3, k * .8, k * .5, k * .2); c.quadraticCurveTo(k * .75, -k * .1, k * .6, -k * .4); c.lineTo(k * 1.05, -k * .35); c.lineTo(k * .55, -k * .65); c.quadraticCurveTo(k * .05, -k * .8, 0, -k * .15); c.closePath(); c.fill(); } else if (i === 1) { c.beginPath(); c.moveTo(0, -k * .9); c.bezierCurveTo(k * .9, k * .2, k * .6, k * .8, 0, k * .8); c.bezierCurveTo(-k * .6, k * .8, -k * .9, k * .2, 0, -k * .9); c.fill(); } else { c.beginPath(); c.arc(0, k * .35, k * .8, Math.PI, 0); c.closePath(); c.fill(); c.beginPath(); c.moveTo(-k, k * .55); c.lineTo(k, k * .55); c.moveTo(0, -k * .5); c.lineTo(0, -k * .75); c.stroke(); } c.restore(); text(n, x, y + g * .55, Math.max(13, g * .22), WS(.95)); }); } }; },
+  inhalte() { const T = ["#ffb842", "#3fd0e6", "#ff7ab8", "#a58bff", "#7be08c"]; let a = 1, t0 = -9; return {
+    ab(x, y, s) { a = Math.floor(grenze(x / s.w, 0, .999) * 5); t0 = jetzt(); farZ = [1, 3, 5].map(i => parseInt(T[a].slice(i, i + 2), 16)); document.documentElement.style.setProperty("--akzent", T[a]); note([392, 440, 523.25, 587.33, 659.25][a], .7, .28, { hall: .4 }); },
+    male(t, s) { const w = Math.min(s.w * .8, 440), h = Math.min(s.h * .56, w * .68), x = (s.w - w) / 2, y = s.h * .08, e = Math.exp(-(t - t0) * 5) * .04; for (let k = 2; k >= 0; k--) { c.save(); c.translate(x + w / 2 + k * 20, y + h / 2 + k * 14); c.rotate(k * .045 + e); kasten(-w / 2, -h / 2, w, h, 20); c.fillStyle = ["#151b29", "#111623", "#0d111b"][k]; c.fill(); c.strokeStyle = C(.55 - k * .16); c.lineWidth = 2.5; c.stroke(); if (!k) { kasten(-w * .42, -h * .34, w * .4, h * .13, 6); c.fillStyle = WS(.92); c.fill(); for (let i = 0; i < 3; i++) { kasten(-w * .42, -h * .1 + i * h * .15, w * (.38 - i * .05), h * .06, 4); c.fillStyle = WS(.3); c.fill(); } kasten(w * .06, -h * .34, w * .36, h * .68, 12); c.fillStyle = C(.18); c.fill(); linie(p => Math.sin(p * .09 + t * 3) * h * .15, w * .09, w * .39, 3); glut(C, 3.5); } c.restore(); } T.forEach((f, i) => { const z = s.w / 5, r = Math.min(z * .3, s.h * .075), cx = z * (i + .5), cy = s.h * .86; kreis(cx, cy, r); c.fillStyle = f; c.fill(); if (a === i) { kreis(cx, cy, r + 7); c.strokeStyle = WS(1); c.lineWidth = 3; c.stroke(); } }); } }; },
+  ergebnis() { let t0 = -99, uhr = 0, k = []; const T = .42, gut = fragen.map(i => gew[i] === F[i].richtig), p = punkte(); const spiele = () => { t0 = jetzt() + .1; neueSeite(); gut.forEach((g, i) => { const d = i === 8 ? T : (i === 9 ? T * 2.6 : T * .95); g ? [[1, .3], [2, .09], [.5, .16]].forEach(([m, v]) => note(MELODIE[i][1] * m, d * 1.5, v, { in: .1 + i * T, hall: .45 })) : rausch(.04, .1, { f: 500, in: .1 + i * T }); }); }; uhr = setTimeout(() => { spiele(); if (p >= 7) for (let i = 0; i < 90; i++) k.push([jetzt() + 4.3 + Math.random() * .5, Math.random(), Math.random(), Math.random()]); }, 900); return { spiele, ab() { spiele(); }, stop() { clearTimeout(uhr); },
+    male(t, s) { const q = (t - t0) / T, l = Math.min(s.h * .07, s.w * .05), my = s.h * .5, x0 = s.w * .09, w = (s.w - x0) / 10; for (let i = 0; i < 5; i++) { linie(x => my + (2 - i) * l + (t - t0 < T * 11 && t > t0 ? Math.sin(x * .03 - t * 8) * laut * 5 : 0), 0, s.w, 12); c.strokeStyle = WS(.3); c.lineWidth = 2; c.stroke(); }
+      gut.forEach((g, i) => { const x = x0 + w * (i + .35), y = my + 2 * l - (MELODIE[i][0] - 2) * l / 2, an = q >= i && q < i + 1, d = an ? Math.sin((q - i) * Math.PI) : 0, f = g ? GR : RO; if (MELODIE[i][0] === 0) { c.beginPath(); c.moveTo(x - l, y); c.lineTo(x + l, y); c.strokeStyle = WS(.3); c.lineWidth = 2; c.stroke(); } if (an && g) for (let n = 0; n < 3; n++) { const r = (q - i) + n * .2; kreis(x, y - d * l, l * (1 + r * 2)); c.strokeStyle = GR(grenze(1 - r) * .7); c.lineWidth = 3; c.stroke(); } c.save(); c.translate(x, y - d * l * (g ? 1 : .15)); c.beginPath(); c.moveTo(l * .56, 0); c.lineTo(l * .56, -l * 3); c.strokeStyle = f(g ? .95 : .4); c.lineWidth = 3; c.stroke(); c.rotate(-.33); c.beginPath(); c.ellipse(0, 0, l * .64, l * .46, 0, 0, PI2); if (g) { c.fillStyle = an ? "#fff" : GR(1); c.fill(); } else { c.setLineDash([4, 4]); c.strokeStyle = RO(.8); c.lineWidth = 2.5; c.stroke(); c.setLineDash([]); } c.restore(); });
+      text("Ihre Melodie: Ode an die Freude, Beethoven", s.w / 2, my + l * 5.2, Math.max(12, Math.min(18, s.w * .034)), WS(.6)); k.forEach(([a, x, v, r]) => { const d = t - a; if (d > 0 && d < 4) { c.save(); c.translate(x * s.w + Math.sin(d * 3 + r * 9) * 20, -20 + d * d * 30 + d * (60 + v * 190)); c.rotate(d * 4 * (r - .5)); c.fillStyle = [C(1 - d / 4), GR(1 - d / 4), WS(1 - d / 4)][Math.floor(r * 3)]; c.fillRect(-5, -8, 10, 16); c.restore(); } }); } }; }
+};
+
+// ---------- Masse und Bildschleife ----------
 let W = 0, H = 0, u = 1, hoch = false, dpr = 1, letztes = 0, fb = 0, fh = 0;
-function oben() { document.documentElement.style.setProperty("--oben", ((BAND_OBEN + bandH() + 12) * u) + "px"); }
+function buehne() { // Platz für das Spiel: quer rechts neben dem Text, hoch über dem Text
+  const q = !!F[nr].antworten, e = document.documentElement.style, tp = F[nr].hinweis ? (hoch ? 32 : 46) : 0;
+  if (hoch) { const b = $("blatt").offsetHeight / u, bh = grenze(H - 54 - 74 - b - 20, 118, 470); e.setProperty("--oben", (54 + bh + 10) * u + "px"); S = { x: 14, y: 58, w: W - 28, h: bh - tp - 6 }; }
+  else if (nr === 0) S = { x: 0, y: 0, w: W, h: H - 110 };
+  else { const x0 = 60 + (q ? 560 : 480) + 44; S = { x: x0, y: 98, w: W - x0 - 46, h: H - 98 - 112 - tp }; }
+  $("tipp").style.left = (hoch || nr ? S.x + S.w / 2 : W * .76) * u + "px"; $("tipp").style.top = (hoch || nr ? S.y + S.h + tp / 2 + 2 : H * .76) * u + "px";
+}
 function mass() {
-  const w = innerWidth, h = innerHeight; fb = w; fh = h; hoch = w / h < 1.15; u = hoch ? Math.min(w / 400, h / 700) : Math.min(w / 1180, h / 820);
+  const w = innerWidth, h = innerHeight, war = hoch; fb = w; fh = h; hoch = w / h < 1.15; u = hoch ? Math.min(w / 400, h / 700) : Math.min(w / 1180, h / 820);
   document.documentElement.style.setProperty("--u", u + "px"); document.body.classList.toggle("hoch", hoch);
-  dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); W = w / u; H = h / u; oben();
+  dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); W = w / u; H = h / u; if (spiel) { if (war !== hoch) kopf(); buehne(); }
 }
 function rahmen(ms) {
-  requestAnimationFrame(rahmen); if (ms - letztes < 33) return; letztes = ms; if (innerWidth !== fb || innerHeight !== fh) mass();
-  const t = ms / 1000, f = F[nr]; c.setTransform(dpr * u, 0, 0, dpr * u, 0, 0); c.clearRect(0, 0, W, H);
-  c.globalAlpha = f.antworten && !f.zeigen ? .28 : 1;
-  if (!hoch) male(f.bild, f.wert, W, H, t);
-  else { const bh = bandH(), VW = 1180, VH = 820, [x0, x1, y0, y1] = FENSTER[f.bild] || [.47, 1, .1, .9], sw = (x1 - x0) * VW, sh = (y1 - y0) * VH, s = Math.min(W / sw, bh / sh), mx = (x0 + x1) / 2 * VW;
-    c.save(); c.beginPath(); c.rect(0, BAND_OBEN, W, bh); c.clip(); c.translate(W / 2 - s * mx, BAND_OBEN + bh / 2 - s * (y0 + y1) / 2 * VH); c.scale(s, s);
-    male(f.bild, f.wert, VW, VH, t, mx + W / 2 / s); c.restore(); c.globalAlpha = 1;
-    for (const [a, b] of [[BAND_OBEN + bh - 40, BAND_OBEN + bh], [BAND_OBEN + 18, BAND_OBEN]]) { const v = c.createLinearGradient(0, a, 0, b); v.addColorStop(0, "rgba(14,18,26,0)"); v.addColorStop(1, GRUND); c.fillStyle = v; c.fillRect(0, Math.min(a, b), W, Math.abs(b - a)); } }
-  c.globalAlpha = 1;
+  requestAnimationFrame(rahmen); if (ms - letztes < 13) return; const dt = Math.min(.05, (ms - letztes) / 1000); letztes = ms; if (innerWidth !== fb || innerHeight !== fh) mass();
+  const t = ms / 1000; for (let i = 0; i < 3; i++) far[i] += (farZ[i] - far[i]) * Math.min(1, dt * 5);
+  let l = 0; if (ac && ac.state === "running") { ana.getByteTimeDomainData(daten); for (let i = 0; i < 1024; i += 4) { const v = (daten[i] - 128) / 128; l += v * v; } l = Math.sqrt(l / 256); } laut += (l - laut) * (l > laut ? .5 : .12);
+  c.setTransform(dpr * u, 0, 0, dpr * u, 0, 0); c.globalAlpha = 1; c.fillStyle = "#0a0d14"; c.fillRect(0, 0, W, H);
+  const mx = S.x + S.w * (nr ? .5 : .7), my = S.y + S.h * .5, r = Math.max(W, H) * .62, g = c.createRadialGradient(mx, my, 0, mx, my, r); g.addColorStop(0, C(.15 + Math.min(.2, laut * .6))); g.addColorStop(.55, C(.045)); g.addColorStop(1, C(0)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  if (spiel) { const e = 1 - Math.pow(1 - grenze((t - seit) / .5), 3); c.save(); if (nr || hoch) { c.beginPath(); hoch ? c.rect(0, 0, W, S.y + S.h + 34) : c.rect(S.x - 110, 0, W, H); c.clip(); } c.translate(S.x + (vor ? 1 : -1) * (1 - e) * 70, S.y); c.globalAlpha = e; spiel.male(t, S, dt); c.restore();
+    if (nr || hoch) { const a = hoch ? S.y + S.h + 34 : S.x - 110, b = hoch ? S.y + S.h - 2 : S.x - 12, v = hoch ? c.createLinearGradient(0, a, 0, b) : c.createLinearGradient(a, 0, b, 0); v.addColorStop(0, "rgba(10,13,20,1)"); v.addColorStop(1, "rgba(10,13,20,0)"); c.fillStyle = v; hoch ? c.fillRect(0, b, W, a - b) : c.fillRect(a, 0, b - a, H); }
+    if (!nr && !hoch) { const v = c.createLinearGradient(0, 0, W * .62, 0); v.addColorStop(0, "rgba(10,13,20,.88)"); v.addColorStop(.6, "rgba(10,13,20,.6)"); v.addColorStop(1, "rgba(10,13,20,0)"); c.fillStyle = v; c.fillRect(0, 0, W * .62, H); } }
+  const hz = t - hellT; if (hz >= 0 && hz < 1) { c.fillStyle = WS(.5 * Math.exp(-hz * 7)); c.fillRect(0, 0, W, H); }
+  effekte = effekte.filter(([a]) => t - a < 1.2); effekte.forEach(([a, x, y]) => { for (let k = 0; k < 4; k++) { const q = (t - a) / 1.1 - k * .07; if (q > 0 && q < 1) { kreis(x, y, q * W * .9); c.strokeStyle = GR((1 - q) * .55); c.lineWidth = 7 - k; c.stroke(); } } });
 }
 addEventListener("resize", mass); addEventListener("orientationchange", () => setTimeout(mass, 200));
 if (window.visualViewport) visualViewport.addEventListener("resize", mass);
-mass(); zeige(true); requestAnimationFrame(rahmen);
+mass(); betreten(true); requestAnimationFrame(rahmen);
 </script>
 </body>
 </html>
